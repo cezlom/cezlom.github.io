@@ -3,44 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cezar de Oliveira Machado — AI & Automation Engineer. M.Sc. in Applied Computing (AI) from IPT. I build end-to-end AI systems, from IoT sensors to ML models in production.">
 <title>Cezar de Oliveira Machado — AI &amp; Automation Engineer</title>
 <style>
+  :root {
+    --navy: #16213e;
+    --navy-deep: #0f172a;
+    --orange: #f97316;
+    --orange-soft: #fff7ed;
+    --sky: #7dd3fc;
+    --ink: #1a1a2e;
+    --muted: #64748b;
+    --line: #e5e7eb;
+    --bg: #f7f7fa;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a2e; background: #f7f7fa; line-height: 1.6; }
-  header { background: #16213e; color: #fff; padding: 3.5rem 1.5rem 3rem; text-align: center; }
-  header h1 { font-size: 2.2rem; letter-spacing: -0.5px; }
-  header p.role { color: #7dd3fc; font-size: 1.15rem; margin-top: 0.4rem; }
-  header p.loc { color: #cbd5e1; margin-top: 0.4rem; }
-  header .links { margin-top: 1.2rem; }
-  header .links a { color: #fff; border: 1px solid #7dd3fc; border-radius: 999px; padding: 0.35rem 1rem; margin: 0 0.3rem; text-decoration: none; font-size: 0.9rem; }
-  header .links a:hover { background: #7dd3fc; color: #16213e; }
-  main { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-  section { margin-bottom: 2.5rem; }
-  h2 { font-size: 1.35rem; color: #16213e; border-bottom: 2px solid #7dd3fc; padding-bottom: 0.3rem; margin-bottom: 1rem; }
-  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem 1.4rem; margin-bottom: 1rem; }
-  .card h3 { font-size: 1.1rem; color: #16213e; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+  a { color: #0369a1; }
+
+  /* Hero */
+  header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1e3a5f 100%); color: #fff; padding: 4.5rem 1.5rem 3.5rem; text-align: center; }
+  header .eyebrow { color: var(--orange); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; }
+  header h1 { font-size: 2.6rem; letter-spacing: -0.5px; margin-top: 0.6rem; line-height: 1.15; }
+  header p.role { color: var(--sky); font-size: 1.25rem; margin-top: 0.5rem; font-weight: 600; }
+  header p.tagline { color: #e2e8f0; font-size: 1.08rem; max-width: 620px; margin: 1rem auto 0; }
+  header p.tagline strong { color: var(--orange); }
+  header p.loc { color: #94a3b8; margin-top: 0.7rem; font-size: 0.95rem; }
+  header .links { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+  header .links a { border-radius: 999px; padding: 0.55rem 1.3rem; text-decoration: none; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--sky); color: #fff; transition: all 0.15s ease; }
+  header .links a:hover { background: var(--sky); color: var(--navy); }
+  header .links a.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+  header .links a.primary:hover { background: #ea580c; border-color: #ea580c; color: #fff; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.5rem; color: var(--navy); padding-bottom: 0.4rem; margin-bottom: 1.2rem; border-bottom: 3px solid var(--orange); display: inline-block; }
+  h3.group { color: var(--navy); font-size: 1.05rem; margin: 1.2rem 0 0.5rem; }
+  h3.group::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--orange); border-radius: 2px; margin-right: 0.5rem; }
+
+  .card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: 12px; padding: 1.4rem 1.5rem; margin-bottom: 1.1rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10); }
+  .card h3 { font-size: 1.15rem; color: var(--navy); }
   .card h3 a { color: #0369a1; text-decoration: none; }
   .card h3 a:hover { text-decoration: underline; }
-  .meta { color: #64748b; font-size: 0.9rem; margin: 0.2rem 0 0.6rem; }
-  .tags { margin-top: 0.7rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0.6rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 1.4rem; margin: 0.9rem 0 0.2rem; }
+  .stats div b { display: block; font-size: 1.35rem; color: var(--orange); line-height: 1.2; }
+  .stats div span { font-size: 0.82rem; color: var(--muted); }
+  .cta-link { display: inline-block; margin-top: 0.9rem; font-weight: 600; color: var(--orange); text-decoration: none; }
+  .cta-link:hover { text-decoration: underline; }
+  .tags { margin-top: 0.8rem; }
   .tags span { display: inline-block; background: #e0f2fe; color: #075985; border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.82rem; margin: 0.15rem 0.15rem 0 0; }
+
   ul.timeline { list-style: none; }
-  ul.timeline li { background: #fff; border: 1px solid #e5e7eb; border-left: 4px solid #0ea5e9; border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 0.8rem; }
-  ul.timeline .when { color: #64748b; font-size: 0.88rem; }
-  ul.timeline strong { color: #16213e; }
+  ul.timeline li { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.9rem; }
+  ul.timeline .when { color: var(--muted); font-size: 0.88rem; }
+  ul.timeline strong { color: var(--navy); }
+
   .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .skills span { background: #16213e; color: #fff; border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.88rem; }
-  footer { text-align: center; color: #64748b; font-size: 0.9rem; padding: 2rem 1rem; }
-  a { color: #0369a1; }
+  .skills span { background: var(--navy); color: #fff; border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.88rem; }
+  .skills span.hot { background: var(--orange); }
+  .note { color: #475569; margin-bottom: 1rem; }
+  .langs { margin-top: 1.2rem; color: #475569; }
+
+  footer { background: var(--navy-deep); color: #94a3b8; text-align: center; font-size: 0.9rem; padding: 2rem 1rem; }
+  footer a { color: var(--sky); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    header h1 { font-size: 2rem; }
+    header p.tagline { font-size: 1rem; }
+  }
 </style>
 </head>
 <body>
 <header>
+  <p class="eyebrow">Portfolio</p>
   <h1>Cezar de Oliveira Machado</h1>
   <p class="role">AI &amp; Automation Engineer</p>
+  <p class="tagline">I build end-to-end AI systems — <strong>from IoT sensors to ML models in production</strong> — and automation that runs unattended on the factory floor.</p>
   <p class="loc">São Paulo, Brazil · Remote-first</p>
   <div class="links">
-    <a href="https://github.com/cezlom">GitHub</a>
+    <a class="primary" href="https://github.com/cezlom">GitHub</a>
     <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a>
     <a href="mailto:cezaromachado@gmail.com">Email</a>
   </div>
@@ -57,6 +101,12 @@
       <h3><a href="https://github.com/cezlom/P2P_Leak_Detection">Peer-to-Peer Predictive Monitoring of Hospital Oxygen Leaks</a></h3>
       <p class="meta">Master's research · IPT · Published in the Journal of Health Informatics, 2026</p>
       <p>An Internet of Medical Things system that detects leaks in hospital oxygen networks and locates the probable leak epicenter. Autonomous ESP8266/ESP32 edge nodes publish pressure, flow and temperature via MQTT to AWS IoT Core; an AWS Lambda function computes a wavelet attribute and runs a binary neural classifier (DWNN); a heuristic rule engine fuses readings from several nodes; a local alarm and PID loop keep working without cloud connectivity. On an external test set of 8,015 samples the classifier reached 98.40% accuracy and a 99.11% F1-score. I conceived and designed the study, built the prototype, collected and analyzed the data, and wrote the paper. Code, trained model and data are public.</p>
+      <div class="stats">
+        <div><b>98.40%</b><span>accuracy</span></div>
+        <div><b>99.11%</b><span>F1-score</span></div>
+        <div><b>8,015</b><span>test samples</span></div>
+      </div>
+      <a class="cta-link" href="https://github.com/cezlom/P2P_Leak_Detection">View code on GitHub →</a>
       <div class="tags"><span>Python</span><span>Machine Learning</span><span>ESP32 / ESP8266</span><span>MQTT</span><span>AWS IoT Core</span><span>AWS Lambda</span><span>DynamoDB</span><span>QuickSight</span></div>
     </div>
     <div class="card">
@@ -100,38 +150,38 @@
 
   <section>
     <h2>Skills</h2>
-    <p style="color: #475569; margin-bottom: 1rem;">Selected from my LinkedIn profile — the ones that match my work in AI, software and industrial automation.</p>
-    <h3 style="color: #16213e; font-size: 1.05rem; margin: 1rem 0 0.5rem;">AI &amp; Data</h3>
+    <p class="note">Selected from my LinkedIn profile — the ones that match my work in AI, software and industrial automation.</p>
+    <h3 class="group">AI &amp; Data</h3>
     <div class="skills">
-      <span>Generative AI</span><span>LLM Applications</span><span>Multi-Agent Systems</span><span>AI Agents</span><span>AI System Design</span>
+      <span class="hot">Generative AI</span><span class="hot">LLM Applications</span><span class="hot">Multi-Agent Systems</span><span class="hot">AI Agents</span><span class="hot">AI System Design</span>
       <span>Artificial Intelligence</span><span>Machine Learning</span><span>Scikit-Learn</span><span>Pandas</span>
       <span>Data Analysis</span><span>Big Data</span><span>Data Modeling</span><span>SQL</span>
       <span>Web Scraping</span><span>Unit Testing</span><span>Test-Driven Development</span>
     </div>
-    <h3 style="color: #16213e; font-size: 1.05rem; margin: 1.2rem 0 0.5rem;">Software &amp; Systems</h3>
+    <h3 class="group">Software &amp; Systems</h3>
     <div class="skills">
       <span>Python</span><span>C++</span><span>C</span><span>Qt</span><span>Linux</span><span>Linux Kernel</span><span>Bash</span>
       <span>Shell Script</span><span>Git</span><span>Docker</span><span>MQTT</span><span>TCP/IP</span>
       <span>Software Development</span><span>Debugging</span><span>Jira</span><span>AWS IoT</span><span>ESP32 / ESP8266</span>
     </div>
-    <h3 style="color: #16213e; font-size: 1.05rem; margin: 1.2rem 0 0.5rem;">Industrial Automation</h3>
+    <h3 class="group">Industrial Automation</h3>
     <div class="skills">
       <span>PLC Programming</span><span>HMI Programming</span><span>SCADA</span><span>Profibus</span>
       <span>Siemens TIA Portal</span><span>Ladder / SFC / FBD / ST</span><span>Profinet / Modbus</span>
       <span>Industrial Automation</span><span>Process Automation</span><span>Industry 4.0</span>
       <span>Instrumentation</span><span>Robotics</span><span>Mechatronics</span><span>Pneumatics</span><span>Electronics</span><span>Computer Vision</span>
     </div>
-    <h3 style="color: #16213e; font-size: 1.05rem; margin: 1.2rem 0 0.5rem;">Leadership &amp; Ways of Working</h3>
+    <h3 class="group">Leadership &amp; Ways of Working</h3>
     <div class="skills">
       <span>Agile Methodologies</span><span>Scrum</span><span>Kanban</span><span>XP</span>
       <span>Project Management</span><span>Research &amp; Development</span><span>Team Leadership</span>
     </div>
-    <h3 style="color: #16213e; font-size: 1.05rem; margin: 1.2rem 0 0.5rem;">Soft Skills</h3>
+    <h3 class="group">Soft Skills</h3>
     <div class="skills">
       <span>Communication</span><span>Problem Solving</span><span>Analytical Skills</span>
       <span>Teamwork</span><span>Leadership</span><span>Multidisciplinary Teams</span>
     </div>
-    <p style="margin-top: 1rem; color: #475569;">Languages: Portuguese (native) · English (advanced) · Spanish (advanced)</p>
+    <p class="langs">Languages: Portuguese (native) · English (advanced) · Spanish (advanced)</p>
   </section>
 
   <section>
