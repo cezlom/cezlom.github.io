@@ -36,6 +36,15 @@ nav.top .links{display:flex;gap:1.1rem;font-size:.9rem}
 nav.top .links a{color:var(--muted);text-decoration:none;font-weight:600}
 nav.top .links a:hover{color:#fff}
 @media(max-width:640px){nav.top .links{display:none}}
+.lang-switch{display:flex;gap:.35rem;margin-left:1.1rem;flex-shrink:0}
+.lang-switch button{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .55rem;border-radius:999px;
+  border:1px solid rgba(125,211,252,.35);background:rgba(15,23,42,.55);color:var(--muted);
+  font:600 .78rem Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:all .2s;line-height:1}
+.lang-switch button svg{width:18px;height:13px;border-radius:2px;display:block;flex-shrink:0}
+.lang-switch button:hover{color:#fff;border-color:var(--sky)}
+.lang-switch button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.lang-switch button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media(max-width:640px){.lang-switch{margin-left:auto}.lang-switch button{padding:.3rem .45rem;font-size:.72rem}}
 .dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:.65rem}
 .dots a{width:9px;height:9px;border-radius:50%;background:rgba(168,182,200,.35);transition:all .3s}
 .dots a.active{background:var(--orange);transform:scale(1.45);box-shadow:0 0 12px rgba(249,115,22,.8)}
@@ -135,8 +144,13 @@ footer a:hover{text-decoration:underline}
 <nav class="top">
   <a class="brand" href="#top">Cezar<b>.</b>Machado</a>
   <div class="links">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
-    <a href="#skills">Skills</a><a href="#publications">Publications</a><a href="#certifications">Certifications</a>
+    <a href="#about" data-i18n="nav_about">About</a><a href="#projects" data-i18n="nav_projects">Projects</a><a href="#experience" data-i18n="nav_experience">Experience</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a><a href="#publications" data-i18n="nav_publications">Publications</a><a href="#certifications" data-i18n="nav_certifications">Certifications</a>
+  </div>
+  <div class="lang-switch" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-label="English" aria-pressed="true"><svg viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#fff"/><g fill="#b22234"><rect width="18" height="1.86"/><rect y="3.71" width="18" height="1.86"/><rect y="7.43" width="18" height="1.86"/><rect y="11.14" width="18" height="1.86"/></g><rect width="8" height="7" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.4" r=".55"/><circle cx="4" cy="1.4" r=".55"/><circle cx="6.4" cy="1.4" r=".55"/><circle cx="2.8" cy="3.5" r=".55"/><circle cx="5.2" cy="3.5" r=".55"/><circle cx="1.6" cy="5.6" r=".55"/><circle cx="4" cy="5.6" r=".55"/><circle cx="6.4" cy="5.6" r=".55"/></g></svg>EN</button>
+    <button type="button" data-lang="pt" aria-label="Português (Brasil)" aria-pressed="false"><svg viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#009739"/><polygon points="9,1.2 16.8,6.5 9,11.8 1.2,6.5" fill="#fedD00"/><circle cx="9" cy="6.5" r="2.7" fill="#012169"/><path d="M6.5 5.4 Q9 7.6 11.6 6.9" stroke="#fff" stroke-width=".7" fill="none"/></svg>PT-BR</button>
+    <button type="button" data-lang="es" aria-label="Español" aria-pressed="false"><svg viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#aa151b"/><rect y="3.25" width="18" height="6.5" fill="#f1bf00"/><rect x="4.2" y="5" width="1.8" height="3" rx=".4" fill="#aa151b"/></svg>ES</button>
   </div>
 </nav>
 <div class="dots" aria-hidden="true">
@@ -149,126 +163,126 @@ footer a:hover{text-decoration:underline}
 <main id="top">
   <section class="hero" data-scene="0">
     <img class="photo reveal" src="photo.png" alt="Cezar de Oliveira Machado">
-    <p class="eyebrow reveal d1">Portfolio</p>
+    <p class="eyebrow reveal d1" data-i18n="hero_eyebrow">Portfolio</p>
     <h1 class="reveal d1">Cezar de Oliveira Machado</h1>
-    <p class="role reveal d2">AI &amp; Automation Engineer</p>
-    <p class="tagline reveal d2">I build end-to-end AI systems — <strong>from IoT sensors to ML models in production</strong> — and automation that runs unattended on the factory floor.</p>
-    <p class="loc reveal d3">São Paulo, Brazil · Remote-first</p>
+    <p class="role reveal d2" data-i18n="hero_role">AI &amp; Automation Engineer</p>
+    <p class="tagline reveal d2" data-i18n-html="hero_tagline">I build end-to-end AI systems — <strong>from IoT sensors to ML models in production</strong> — and automation that runs unattended on the factory floor.</p>
+    <p class="loc reveal d3" data-i18n="hero_loc">São Paulo, Brazil · Remote-first</p>
     <div class="links-row reveal d3">
       <a class="primary" href="https://github.com/cezlom">GitHub</a>
       <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a>
-      <a href="mailto:cezaromachado@gmail.com">Email</a>
+      <a href="mailto:cezaromachado@gmail.com" data-i18n="hero_email">Email</a>
       <a href="https://lattes.cnpq.br/8413534453024161">Lattes</a>
     </div>
-    <p class="scroll-hint reveal d3">Scroll to explore</p>
+    <p class="scroll-hint reveal d3" data-i18n="scroll_hint">Scroll to explore</p>
   </section>
 
   <section id="about" data-scene="1">
-    <p class="eyebrow reveal">01 · About</p>
-    <h2 class="reveal">About</h2>
+    <p class="eyebrow reveal" data-i18n="about_eyebrow">01 · About</p>
+    <h2 class="reveal" data-i18n="about_title">About</h2>
     <div class="card about-card reveal">
-      <p>Engineer working at the intersection of artificial intelligence and industrial automation. M.Sc. in Applied Computing (AI focus) from IPT, currently a vocational training instructor in Industrial Automation and Mechatronics at SENAI. I build end-to-end systems — from edge firmware and sensors to cloud inference and dashboards — and autonomous AI systems for companies and industry.</p>
+      <p data-i18n="about_text">Engineer working at the intersection of artificial intelligence and industrial automation. M.Sc. in Applied Computing (AI focus) from IPT, currently a vocational training instructor in Industrial Automation and Mechatronics at SENAI. I build end-to-end systems — from edge firmware and sensors to cloud inference and dashboards — and autonomous AI systems for companies and industry.</p>
     </div>
   </section>
 
   <section id="projects" data-scene="2">
-    <p class="eyebrow reveal">02 · Work</p>
-    <h2 class="reveal">Featured Projects</h2>
+    <p class="eyebrow reveal" data-i18n="projects_eyebrow">02 · Work</p>
+    <h2 class="reveal" data-i18n="projects_title">Featured Projects</h2>
     <div class="card reveal">
       <h3><a href="https://github.com/cezlom/P2P_Leak_Detection">Peer-to-Peer Predictive Monitoring of Hospital Oxygen Leaks</a></h3>
-      <p class="meta">Master's research · IPT · Dissertation published in SAPIENS/IPT, 2026</p>
-      <p>An Internet of Medical Things system that detects leaks in hospital oxygen networks and locates the probable leak epicenter. Autonomous ESP8266/ESP32 edge nodes publish pressure, flow and temperature via MQTT to AWS IoT Core; an AWS Lambda function computes a wavelet attribute and runs a binary neural classifier (DWNN); a heuristic rule engine fuses readings from several nodes; a local alarm and PID loop keep working without cloud connectivity. On an external test set of 8,015 samples the classifier reached 98.40% accuracy and a 99.11% F1-score. I conceived and designed the study, built the prototype, collected and analyzed the data, and wrote the paper. Code, trained model and data are public.</p>
+      <p class="meta" data-i18n="proj1_meta">Master's research · IPT · Dissertation published in SAPIENS/IPT, 2026</p>
+      <p data-i18n="proj1_text">An Internet of Medical Things system that detects leaks in hospital oxygen networks and locates the probable leak epicenter. Autonomous ESP8266/ESP32 edge nodes publish pressure, flow and temperature via MQTT to AWS IoT Core; an AWS Lambda function computes a wavelet attribute and runs a binary neural classifier (DWNN); a heuristic rule engine fuses readings from several nodes; a local alarm and PID loop keep working without cloud connectivity. On an external test set of 8,015 samples the classifier reached 98.40% accuracy and a 99.11% F1-score. I conceived and designed the study, built the prototype, collected and analyzed the data, and wrote the paper. Code, trained model and data are public.</p>
       <div class="stats">
-        <div><b>98.40%</b><span>accuracy</span></div>
+        <div><b>98.40%</b><span data-i18n="stat_accuracy">accuracy</span></div>
         <div><b>99.11%</b><span>F1-score</span></div>
-        <div><b>8,015</b><span>test samples</span></div>
+        <div><b>8,015</b><span data-i18n="stat_samples">test samples</span></div>
       </div>
-      <a class="cta-link" href="https://github.com/cezlom/P2P_Leak_Detection">View code on GitHub →</a>
+      <a class="cta-link" href="https://github.com/cezlom/P2P_Leak_Detection" data-i18n="proj1_cta">View code on GitHub →</a>
       <div class="tags"><span>Python</span><span>Machine Learning</span><span>ESP32 / ESP8266</span><span>MQTT</span><span>AWS IoT Core</span><span>AWS Lambda</span><span>DynamoDB</span><span>QuickSight</span></div>
     </div>
     <div class="card reveal">
-      <h3>Lux — Brazilian Operating System</h3>
-      <p class="meta">IPT · in partnership with Lenovo · Qt on Linux</p>
-      <p>Lux is a full operating system — a much larger system than a single application. I worked on it across the stack: kernel-level work on Linux, system development in C++ and Qt, Bash scripting and automation, Docker, and open-source packaging. Developed at IPT in partnership with Lenovo, Lux was packaged as open source and was the first software with the indigenous languages Yengatu, Kaigang and Guarani. I also contributed to its reusable component library and design system.</p>
+      <h3 data-i18n="proj2_title">Lux — Brazilian Operating System</h3>
+      <p class="meta" data-i18n="proj2_meta">IPT · in partnership with Lenovo · Qt on Linux</p>
+      <p data-i18n="proj2_text">Lux is a full operating system — a much larger system than a single application. I worked on it across the stack: kernel-level work on Linux, system development in C++ and Qt, Bash scripting and automation, Docker, and open-source packaging. Developed at IPT in partnership with Lenovo, Lux was packaged as open source and was the first software with the indigenous languages Yengatu, Kaigang and Guarani. I also contributed to its reusable component library and design system.</p>
       <div class="tags"><span>C++</span><span>Qt</span><span>Linux Kernel</span><span>Docker</span><span>Bash</span><span>Open Source</span><span>Packaging</span></div>
     </div>
     <div class="card reveal">
-      <h3>Autonomous AI Engineering — Olimach</h3>
-      <p class="meta">Independent projects</p>
-      <p>Autonomous AI engineering for companies and industry at Olimach (olimach.com.br): LLM agents with RAG and my own MCP servers, machine learning and computer vision, measured with a public evaluation harness of 100 real-rule cases.</p>
+      <h3 data-i18n="proj3_title">Autonomous AI Engineering — Olimach</h3>
+      <p class="meta" data-i18n="proj3_meta">Independent projects</p>
+      <p data-i18n="proj3_text">Autonomous AI engineering for companies and industry at Olimach (olimach.com.br): LLM agents with RAG and my own MCP servers, machine learning and computer vision, measured with a public evaluation harness of 100 real-rule cases.</p>
       <div class="tags"><span>AI Agents</span><span>Automation</span><span>Python</span></div>
     </div>
     <div class="card reveal">
-      <h3>Industrial Automation &amp; Machine Vision</h3>
+      <h3 data-i18n="proj4_title">Industrial Automation &amp; Machine Vision</h3>
       <p class="meta">Etipack America · Teknovation</p>
-      <p>PLC/HMI programming (Siemens TIA Portal) for automated production machines, commissioning, and computer vision applied to industrial labelers with SICK sensing, including OCR camera configuration.</p>
+      <p data-i18n="proj4_text">PLC/HMI programming (Siemens TIA Portal) for automated production machines, commissioning, and computer vision applied to industrial labelers with SICK sensing, including OCR camera configuration.</p>
       <div class="tags"><span>Siemens TIA Portal</span><span>PLC / HMI</span><span>Computer Vision</span><span>SICK</span><span>OCR</span></div>
     </div>
   </section>
 
   <section id="experience" data-scene="3">
-    <p class="eyebrow reveal">03 · Career</p>
-    <h2 class="reveal">Experience</h2>
+    <p class="eyebrow reveal" data-i18n="exp_eyebrow">03 · Career</p>
+    <h2 class="reveal" data-i18n="exp_title">Experience</h2>
     <ul class="timeline">
-      <li class="reveal"><strong>Vocational Training Instructor III — Industrial Automation &amp; Mechatronics</strong><br><span class="org">SENAI São Paulo</span> · Feb 2025 — Present · On-site<span class="when">Vocational Training Instructor III at SENAI, specializing in technology education and curriculum development. Currently part of a strategic initiative to expand the institution's higher-education portfolio, working with the teaching team to design and develop the curricula for the new Technologist degrees in Automation and Control and in Mechatronics, training highly qualified professionals aligned with the demands of Industry 4.0.</span></li>
-      <li class="reveal"><strong>Control &amp; Automation Engineer</strong><br><span class="org">Teknovation</span> · Oct 2024 — Feb 2025<span class="when">Developed and commissioned PLC/HMI programs from scratch using Siemens TIA Portal for automated production machines in hospital and pharmaceutical environments (labeling machine and unitizer machine). Programmed in Ladder, SFC, FBD and Structured Text; configured HMI screens; designed electrical control and power diagrams (NR12); C++ on Linux for monitoring and process control.</span></li>
-      <li class="reveal"><strong>Automation and Control Engineer — Engineer &amp; Researcher</strong><br><span class="org">IPT (Instituto de Pesquisas Tecnológicas)</span> · Jul 2022 — Jun 2024 · Hybrid<span class="when">Junior researcher on the R&amp;D team developing Linux operating systems in partnership with private companies, specializing in user interfaces, .deb packaging and Git repository management. Used Docker to optimize application scalability and deployment agility, and Python, C++ and shell scripts for process automation and software development. Worked in agile teams using XP and Scrum, focused on solutions that improve system performance and stability.</span></li>
-      <li class="reveal"><strong>Industrial Equipment Technician</strong><br><span class="org">Etipack America</span> · Mar 2022 — Jun 2022 · On-site<span class="when">Developed and applied automated industrial systems using PLCs from Siemens, Mitsubishi, Rockwell, Omron and Schneider; industrial communication (Profinet/Ethernet, Profibus, Modbus); client needs and requirements analysis, with business and technical communication focused on industrial automation; trained teams on the use, application and parameterization of automated machines; solved instrumentation problems; inverter parameterization and OCR cameras; pneumatic project solutions.</span></li>
+      <li class="reveal" data-i18n-html="exp1"><strong>Vocational Training Instructor III — Industrial Automation &amp; Mechatronics</strong><br><span class="org">SENAI São Paulo</span> · Feb 2025 — Present · On-site<span class="when">Vocational Training Instructor III at SENAI, specializing in technology education and curriculum development. Currently part of a strategic initiative to expand the institution's higher-education portfolio, working with the teaching team to design and develop the curricula for the new Technologist degrees in Automation and Control and in Mechatronics, training highly qualified professionals aligned with the demands of Industry 4.0.</span></li>
+      <li class="reveal" data-i18n-html="exp2"><strong>Control &amp; Automation Engineer</strong><br><span class="org">Teknovation</span> · Oct 2024 — Feb 2025<span class="when">Developed and commissioned PLC/HMI programs from scratch using Siemens TIA Portal for automated production machines in hospital and pharmaceutical environments (labeling machine and unitizer machine). Programmed in Ladder, SFC, FBD and Structured Text; configured HMI screens; designed electrical control and power diagrams (NR12); C++ on Linux for monitoring and process control.</span></li>
+      <li class="reveal" data-i18n-html="exp3"><strong>Automation and Control Engineer — Engineer &amp; Researcher</strong><br><span class="org">IPT (Instituto de Pesquisas Tecnológicas)</span> · Jul 2022 — Jun 2024 · Hybrid<span class="when">Junior researcher on the R&amp;D team developing Linux operating systems in partnership with private companies, specializing in user interfaces, .deb packaging and Git repository management. Used Docker to optimize application scalability and deployment agility, and Python, C++ and shell scripts for process automation and software development. Worked in agile teams using XP and Scrum, focused on solutions that improve system performance and stability.</span></li>
+      <li class="reveal" data-i18n-html="exp4"><strong>Industrial Equipment Technician</strong><br><span class="org">Etipack America</span> · Mar 2022 — Jun 2022 · On-site<span class="when">Developed and applied automated industrial systems using PLCs from Siemens, Mitsubishi, Rockwell, Omron and Schneider; industrial communication (Profinet/Ethernet, Profibus, Modbus); client needs and requirements analysis, with business and technical communication focused on industrial automation; trained teams on the use, application and parameterization of automated machines; solved instrumentation problems; inverter parameterization and OCR cameras; pneumatic project solutions.</span></li>
     </ul>
   </section>
 
   <section id="education" data-scene="4">
-    <p class="eyebrow reveal">04 · Formation</p>
-    <h2 class="reveal">Education</h2>
+    <p class="eyebrow reveal" data-i18n="edu_eyebrow">04 · Formation</p>
+    <h2 class="reveal" data-i18n="edu_title">Education</h2>
     <ul class="timeline">
-      <li class="reveal"><strong>M.Sc. Applied Computing (AI focus)</strong><br><span class="org">IPT</span> · 2022 — Mar 2026<span class="when">Thesis: A Peer-to-Peer Predictive System Based on Machine Learning for Monitoring Oxygen Leaks in Hospitals</span></li>
-      <li class="reveal"><strong>B.Eng. Control &amp; Automation Engineering</strong><br><span class="org">Universidade Paulista (UNIP)</span> · 2022</li>
-      <li class="reveal"><strong>Technical Degree in Mechatronics</strong><br><span class="org">SENAI Mariano Ferraz</span> · 2019</li>
+      <li class="reveal" data-i18n-html="edu1"><strong>M.Sc. Applied Computing (AI focus)</strong><br><span class="org">IPT</span> · 2022 — Mar 2026<span class="when">Thesis: A Peer-to-Peer Predictive System Based on Machine Learning for Monitoring Oxygen Leaks in Hospitals</span></li>
+      <li class="reveal" data-i18n-html="edu2"><strong>B.Eng. Control &amp; Automation Engineering</strong><br><span class="org">Universidade Paulista (UNIP)</span> · 2022</li>
+      <li class="reveal" data-i18n-html="edu3"><strong>Technical Degree in Mechatronics</strong><br><span class="org">SENAI Mariano Ferraz</span> · 2019</li>
     </ul>
   </section>
 
   <section id="skills" data-scene="5">
-    <p class="eyebrow reveal">05 · Toolbox</p>
-    <h2 class="reveal">Skills</h2>
-    <p class="note reveal">Selected from my LinkedIn profile — the ones that match my work in AI, software and industrial automation.</p>
-    <h3 class="group reveal">AI &amp; Data</h3>
+    <p class="eyebrow reveal" data-i18n="skills_eyebrow">05 · Toolbox</p>
+    <h2 class="reveal" data-i18n="skills_title">Skills</h2>
+    <p class="note reveal" data-i18n="skills_note">Selected from my LinkedIn profile — the ones that match my work in AI, software and industrial automation.</p>
+    <h3 class="group reveal" data-i18n="skills_g1">AI &amp; Data</h3>
     <div class="skills reveal">
       <span class="hot">Generative AI</span><span class="hot">LLM Applications</span><span class="hot">Multi-Agent Systems</span><span class="hot">AI Agents</span><span class="hot">AI System Design</span>
       <span>Artificial Intelligence</span><span>Machine Learning</span><span>Scikit-Learn</span><span>Pandas</span>
       <span>Data Analysis</span><span>Big Data</span><span>Data Modeling</span><span>SQL</span>
       <span>Web Scraping</span><span>Unit Testing</span><span>Test-Driven Development</span>
     </div>
-    <h3 class="group reveal">Software &amp; Systems</h3>
+    <h3 class="group reveal" data-i18n="skills_g2">Software &amp; Systems</h3>
     <div class="skills reveal">
       <span>Python</span><span>C++</span><span>C</span><span>Qt</span><span>Linux</span><span>Linux Kernel</span><span>Bash</span>
       <span>Shell Script</span><span>Git</span><span>Docker</span><span>MQTT</span><span>TCP/IP</span>
       <span>Software Development</span><span>Debugging</span><span>Jira</span><span>AWS IoT</span><span>ESP32 / ESP8266</span>
     </div>
-    <h3 class="group reveal">Industrial Automation</h3>
+    <h3 class="group reveal" data-i18n="skills_g3">Industrial Automation</h3>
     <div class="skills reveal">
       <span>PLC Programming</span><span>HMI Programming</span><span>SCADA</span><span>Profibus</span>
       <span>Siemens TIA Portal</span><span>Ladder / SFC / FBD / ST</span><span>Profinet / Modbus</span>
       <span>Industrial Automation</span><span>Process Automation</span><span>Industry 4.0</span>
       <span>Instrumentation</span><span>Robotics</span><span>Mechatronics</span><span>Pneumatics</span><span>Electronics</span><span>Computer Vision</span>
     </div>
-    <h3 class="group reveal">Leadership &amp; Ways of Working</h3>
+    <h3 class="group reveal" data-i18n="skills_g4">Leadership &amp; Ways of Working</h3>
     <div class="skills reveal">
       <span>Agile Methodologies</span><span>Scrum</span><span>Kanban</span><span>XP</span>
       <span>Project Management</span><span>Research &amp; Development</span><span>Team Leadership</span>
     </div>
-    <h3 class="group reveal">Soft Skills</h3>
+    <h3 class="group reveal" data-i18n="skills_g5">Soft Skills</h3>
     <div class="skills reveal">
       <span>Communication</span><span>Problem Solving</span><span>Analytical Skills</span>
       <span>Teamwork</span><span>Leadership</span><span>Multidisciplinary Teams</span>
     </div>
-    <p class="langs reveal">Languages: Portuguese (native) · English (advanced) · Spanish (advanced)</p>
+    <p class="langs reveal" data-i18n="langs">Languages: Portuguese (native) · English (advanced) · Spanish (advanced)</p>
   </section>
 
   <section id="publications" data-scene="6">
-    <p class="eyebrow reveal">06 · Research</p>
-    <h2 class="reveal">Publications &amp; Achievements</h2>
+    <p class="eyebrow reveal" data-i18n="pub_eyebrow">06 · Research</p>
+    <h2 class="reveal" data-i18n="pub_title">Publications &amp; Achievements</h2>
     <div class="card reveal">
-      <p><strong>Peer-to-Peer predictive monitoring of hospital oxygen leaks using the Internet of Medical Things and machine learning</strong><br><span class="meta">Master's dissertation, SAPIENS/IPT, 2026 · First author</span></p>
+      <p><strong>Peer-to-Peer predictive monitoring of hospital oxygen leaks using the Internet of Medical Things and machine learning</strong><br><span class="meta" data-i18n="pub1_meta">Master's dissertation, SAPIENS/IPT, 2026 · First author</span></p>
       <p><strong>Feasibility Study for Detecting Shallow Landslides</strong><br><span class="meta">IEEE ISC2, 2021 · DOI: 10.1109/ISC253183.2021.9562839</span></p>
       <p><strong>Hackathon — FIESP: Racial Context Detection in Digital Interactions using Large Language Models (LLMs)</strong></p>
       <p><strong>Hackathon — IBM Call for Code 2021 Global Challenge: Pest Detection using Convolutional Neural Networks (CNNs)</strong></p>
@@ -276,23 +290,206 @@ footer a:hover{text-decoration:underline}
   </section>
 
   <section id="certifications" data-scene="7">
-    <p class="eyebrow reveal">07 · Credentials</p>
-    <h2 class="reveal">Certifications</h2>
+    <p class="eyebrow reveal" data-i18n="cert_eyebrow">07 · Credentials</p>
+    <h2 class="reveal" data-i18n="cert_title">Certifications</h2>
     <div class="card reveal">
-      <p><strong>Formação em Linux debugging</strong> — Embedded Labworks, Nov 2023 (24 hours) · <a href="certs/linux-debugging.pdf">View certificate</a></p>
-      <p><strong>Docker: Criando containers sem dor de cabeça</strong> — Alura, Apr 2021 · <a href="https://cursos.alura.com.br/certificate/08e179d4-f0e6-4e30-a4be-b885132765a1">View credential</a></p>
-      <p><strong>Docker Swarm: Orquestrador de containers</strong> — Alura, Nov 2021 · <a href="https://cursos.alura.com.br/certificate/a3a7c76e-1859-4a58-bb27-c8497d571ac3">View credential</a></p>
-      <p><strong>Formação Machine Learning</strong> — Alura, Nov 2021 (80 hours) · <a href="https://cursos.alura.com.br/degree/certificate/a083316a-56e6-4bcd-9b04-7a67bcfc9ce9">View credential</a></p>
-      <p><strong>Formação Aprenda a programar em Python com Orientação a Objetos</strong> — Alura, Nov 2021 (100 hours) · <a href="https://cursos.alura.com.br/degree/certificate/b0f1c8cc-3082-43bf-9cd6-11e56266bec0">View credential</a></p>
-      <p><strong>Desafio Automação de Ponta a Ponta</strong> — Industrialismo, Aug 2026 (20 hours) · <a href="certs/desafio-automacao-ponta-a-ponta.pdf">View certificate</a></p>
-      <p><strong>Concurso Acelera FIESP 2025, Etapa Ideação</strong> — Participation Certificate, FIESP, Aug 2025</p>
-      <p>NR-10, NR-12, NR-18 Safety Certifications · Industry 4.0 — SENAI (90 hours)</p>
+      <p data-i18n-html="cert1"><strong>Formação em Linux debugging</strong> — Embedded Labworks, Nov 2023 (24 hours) · <a href="certs/linux-debugging.pdf">View certificate</a></p>
+      <p data-i18n-html="cert2"><strong>Docker: Criando containers sem dor de cabeça</strong> — Alura, Apr 2021 · <a href="https://cursos.alura.com.br/certificate/08e179d4-f0e6-4e30-a4be-b885132765a1">View credential</a></p>
+      <p data-i18n-html="cert3"><strong>Docker Swarm: Orquestrador de containers</strong> — Alura, Nov 2021 · <a href="https://cursos.alura.com.br/certificate/a3a7c76e-1859-4a58-bb27-c8497d571ac3">View credential</a></p>
+      <p data-i18n-html="cert4"><strong>Formação Machine Learning</strong> — Alura, Nov 2021 (80 hours) · <a href="https://cursos.alura.com.br/degree/certificate/a083316a-56e6-4bcd-9b04-7a67bcfc9ce9">View credential</a></p>
+      <p data-i18n-html="cert5"><strong>Formação Aprenda a programar em Python com Orientação a Objetos</strong> — Alura, Nov 2021 (100 hours) · <a href="https://cursos.alura.com.br/degree/certificate/b0f1c8cc-3082-43bf-9cd6-11e56266bec0">View credential</a></p>
+      <p data-i18n-html="cert6"><strong>Desafio Automação de Ponta a Ponta</strong> — Industrialismo, Aug 2026 (20 hours) · <a href="certs/desafio-automacao-ponta-a-ponta.pdf">View certificate</a></p>
+      <p data-i18n-html="cert7"><strong>Concurso Acelera FIESP 2025, Etapa Ideação</strong> — Participation Certificate, FIESP, Aug 2025</p>
+      <p data-i18n="cert8">NR-10, NR-12, NR-18 Safety Certifications · Industry 4.0 — SENAI (90 hours)</p>
     </div>
   </section>
 </main>
 <footer>
-  Cezar de Oliveira Machado · São Paulo, Brazil · <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a> · <a href="https://github.com/cezlom">GitHub</a>
+  <span data-i18n="footer_loc">Cezar de Oliveira Machado · São Paulo, Brazil</span> · <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a> · <a href="https://github.com/cezlom">GitHub</a>
 </footer>
+
+<script>
+/* Language switcher EN / PT-BR / ES. English is the original markup;
+   PT/ES come from the dictionary below. Choice persists in localStorage. */
+(function(){
+  var I18N = {
+  pt: {
+    _title: "Cezar de Oliveira Machado — Engenheiro de IA e Automação",
+    _desc: "Cezar de Oliveira Machado — Engenheiro de IA e Automação. Mestre em Computação Aplicada (IA) pelo IPT. Construo sistemas de IA de ponta a ponta, de sensores IoT a modelos de ML em produção.",
+    nav_about:"Sobre", nav_projects:"Projetos", nav_experience:"Experiência", nav_skills:"Habilidades",
+    nav_publications:"Publicações", nav_certifications:"Certificações",
+    hero_eyebrow:"Portfólio", hero_role:"Engenheiro de IA e Automação",
+    hero_tagline:"Construo sistemas de IA de ponta a ponta — <strong>de sensores IoT a modelos de ML em produção</strong> — e automação que roda sem supervisão no chão de fábrica.",
+    hero_loc:"São Paulo, Brasil · Remoto em primeiro lugar", hero_email:"E-mail",
+    scroll_hint:"Role para explorar",
+    about_eyebrow:"01 · Sobre", about_title:"Sobre",
+    about_text:"Engenheiro que trabalha na interseção entre inteligência artificial e automação industrial. Mestre em Computação Aplicada (foco em IA) pelo IPT, atualmente instrutor de formação profissional em Automação Industrial e Mecatrônica no SENAI. Construo sistemas de ponta a ponta — do firmware embarcado e sensores à inferência em nuvem e dashboards — e sistemas autônomos de IA para empresas e indústria.",
+    projects_eyebrow:"02 · Trabalhos", projects_title:"Projetos em Destaque",
+    proj1_meta:"Pesquisa de mestrado · IPT · Dissertação publicada no SAPIENS/IPT, 2026",
+    proj1_text:"Um sistema de Internet das Coisas Médicas que detecta vazamentos em redes hospitalares de oxigênio e localiza o provável epicentro do vazamento. Nós embarcados autônomos ESP8266/ESP32 publicam pressão, vazão e temperatura via MQTT no AWS IoT Core; uma função AWS Lambda calcula um atributo wavelet e executa um classificador neural binário (DWNN); um motor de regras heurístico funde as leituras de vários nós; um alarme local e uma malha PID continuam funcionando sem conexão com a nuvem. Em um conjunto de teste externo de 8,015 amostras, o classificador alcançou 98.40% de acurácia e F1-score de 99.11%. Concebi e desenhei o estudo, construí o protótipo, coletei e analisei os dados e escrevi o artigo. Código, modelo treinado e dados são públicos.",
+    stat_accuracy:"acurácia", stat_samples:"amostras de teste", proj1_cta:"Ver código no GitHub →",
+    proj2_title:"Lux — Sistema Operacional Brasileiro",
+    proj2_meta:"IPT · em parceria com a Lenovo · Qt no Linux",
+    proj2_text:"O Lux é um sistema operacional completo — um sistema muito maior que uma única aplicação. Trabalhei nele em toda a pilha: trabalho em nível de kernel no Linux, desenvolvimento de sistema em C++ e Qt, scripts Bash e automação, Docker e empacotamento open source. Desenvolvido no IPT em parceria com a Lenovo, o Lux foi empacotado como open source e foi o primeiro software com as línguas indígenas Yengatu, Kaigang e Guarani. Também contribuí para sua biblioteca de componentes reutilizáveis e design system.",
+    proj3_title:"Engenharia Autônoma de IA — Olimach", proj3_meta:"Projetos independentes",
+    proj3_text:"Engenharia autônoma de IA para empresas e indústria na Olimach (olimach.com.br): agentes LLM com RAG e servidores MCP próprios, aprendizado de máquina e visão computacional, medidos com um harness público de avaliação com 100 casos de regras reais.",
+    proj4_title:"Automação Industrial e Visão de Máquina",
+    proj4_text:"Programação de CLP/IHM (Siemens TIA Portal) para máquinas de produção automatizadas, comissionamento e visão computacional aplicada a rotuladoras industriais com sensoriamento SICK, incluindo configuração de câmeras OCR.",
+    exp_eyebrow:"03 · Carreira", exp_title:"Experiência",
+    exp1:"<strong>Instrutor de Formação Profissional III — Automação Industrial e Mecatrônica</strong><br><span class=\"org\">SENAI São Paulo</span> · fev. 2025 — Atual · Presencial<span class=\"when\">Instrutor de Formação Profissional III no SENAI, especializado em educação tecnológica e desenvolvimento curricular. Atualmente parte de uma iniciativa estratégica para expandir o portfólio de ensino superior da instituição, trabalhando com a equipe docente no desenho e desenvolvimento dos currículos dos novos cursos de Tecnólogo em Automação e Controle e em Mecatrônica, formando profissionais altamente qualificados alinhados às demandas da Indústria 4.0.</span>",
+    exp2:"<strong>Engenheiro de Controle e Automação</strong><br><span class=\"org\">Teknovation</span> · out. 2024 — fev. 2025<span class=\"when\">Desenvolvi e comissionei programas de CLP/IHM do zero usando Siemens TIA Portal para máquinas de produção automatizadas em ambientes hospitalares e farmacêuticos (máquina rotuladora e unitizadora). Programei em Ladder, SFC, FBD e Structured Text; configurei telas de IHM; projetei diagramas elétricos de comando e potência (NR12); C++ no Linux para monitoramento e controle de processo.</span>",
+    exp3:"<strong>Engenheiro de Automação e Controle — Engenheiro e Pesquisador</strong><br><span class=\"org\">IPT (Instituto de Pesquisas Tecnológicas)</span> · jul. 2022 — jun. 2024 · Híbrido<span class=\"when\">Pesquisador júnior na equipe de P&amp;D que desenvolve sistemas operacionais Linux em parceria com empresas privadas, especializado em interfaces de usuário, empacotamento .deb e gestão de repositórios Git. Usei Docker para otimizar a escalabilidade e a agilidade de implantação das aplicações, e Python, C++ e scripts shell para automação de processos e desenvolvimento de software. Trabalhei em equipes ágeis usando XP e Scrum, com foco em soluções que melhoram o desempenho e a estabilidade dos sistemas.</span>",
+    exp4:"<strong>Técnico de Equipamentos Industriais</strong><br><span class=\"org\">Etipack America</span> · mar. 2022 — jun. 2022 · Presencial<span class=\"when\">Desenvolvi e apliquei sistemas industriais automatizados usando CLPs da Siemens, Mitsubishi, Rockwell, Omron e Schneider; comunicação industrial (Profinet/Ethernet, Profibus, Modbus); análise de necessidades e requisitos de clientes, com comunicação empresarial e técnica voltada à automação industrial; treinei equipes no uso, aplicação e parametrização de máquinas automatizadas; resolvi problemas de instrumentação; parametrização de inversores e câmeras OCR; soluções de projetos pneumáticos.</span>",
+    edu_eyebrow:"04 · Formação", edu_title:"Formação",
+    edu1:"<strong>Mestre em Computação Aplicada (foco em IA)</strong><br><span class=\"org\">IPT</span> · 2022 — mar. 2026<span class=\"when\">Dissertação: A Peer-to-Peer Predictive System Based on Machine Learning for Monitoring Oxygen Leaks in Hospitals</span>",
+    edu2:"<strong>Bacharel em Engenharia de Controle e Automação</strong><br><span class=\"org\">Universidade Paulista (UNIP)</span> · 2022",
+    edu3:"<strong>Técnico em Mecatrônica</strong><br><span class=\"org\">SENAI Mariano Ferraz</span> · 2019",
+    skills_eyebrow:"05 · Ferramentas", skills_title:"Habilidades",
+    skills_note:"Selecionadas do meu perfil no LinkedIn — as que combinam com meu trabalho em IA, software e automação industrial.",
+    skills_g1:"IA e Dados", skills_g2:"Software e Sistemas", skills_g3:"Automação Industrial",
+    skills_g4:"Liderança e Formas de Trabalhar", skills_g5:"Habilidades Interpessoais",
+    langs:"Idiomas: Português (nativo) · Inglês (avançado) · Espanhol (avançado)",
+    pub_eyebrow:"06 · Pesquisa", pub_title:"Publicações e Conquistas",
+    pub1_meta:"Dissertação de mestrado, SAPIENS/IPT, 2026 · Primeiro autor",
+    cert_eyebrow:"07 · Credenciais", cert_title:"Certificações",
+    cert1:"<strong>Formação em Linux debugging</strong> — Embedded Labworks, nov. 2023 (24 horas) · <a href=\"certs/linux-debugging.pdf\">Ver certificado</a>",
+    cert2:"<strong>Docker: Criando containers sem dor de cabeça</strong> — Alura, abr. 2021 · <a href=\"https://cursos.alura.com.br/certificate/08e179d4-f0e6-4e30-a4be-b885132765a1\">Ver credencial</a>",
+    cert3:"<strong>Docker Swarm: Orquestrador de containers</strong> — Alura, nov. 2021 · <a href=\"https://cursos.alura.com.br/certificate/a3a7c76e-1859-4a58-bb27-c8497d571ac3\">Ver credencial</a>",
+    cert4:"<strong>Formação Machine Learning</strong> — Alura, nov. 2021 (80 horas) · <a href=\"https://cursos.alura.com.br/degree/certificate/a083316a-56e6-4bcd-9b04-7a67bcfc9ce9\">Ver credencial</a>",
+    cert5:"<strong>Formação Aprenda a programar em Python com Orientação a Objetos</strong> — Alura, nov. 2021 (100 horas) · <a href=\"https://cursos.alura.com.br/degree/certificate/b0f1c8cc-3082-43bf-9cd6-11e56266bec0\">Ver credencial</a>",
+    cert6:"<strong>Desafio Automação de Ponta a Ponta</strong> — Industrialismo, ago. 2026 (20 horas) · <a href=\"certs/desafio-automacao-ponta-a-ponta.pdf\">Ver certificado</a>",
+    cert7:"<strong>Concurso Acelera FIESP 2025, Etapa Ideação</strong> — Certificado de Participação, FIESP, ago. 2025",
+    cert8:"Certificações de Segurança NR-10, NR-12, NR-18 · Indústria 4.0 — SENAI (90 horas)",
+    footer_loc:"Cezar de Oliveira Machado · São Paulo, Brasil"
+  },
+  es: {
+    _title: "Cezar de Oliveira Machado — Ingeniero de IA y Automatización",
+    _desc: "Cezar de Oliveira Machado — Ingeniero de IA y Automatización. Máster en Computación Aplicada (IA) por el IPT. Construyo sistemas de IA de extremo a extremo, desde sensores IoT hasta modelos de ML en producción.",
+    nav_about:"Sobre mí", nav_projects:"Proyectos", nav_experience:"Experiencia", nav_skills:"Habilidades",
+    nav_publications:"Publicaciones", nav_certifications:"Certificaciones",
+    hero_eyebrow:"Portafolio", hero_role:"Ingeniero de IA y Automatización",
+    hero_tagline:"Construyo sistemas de IA de extremo a extremo — <strong>desde sensores IoT hasta modelos de ML en producción</strong> — y automatización que funciona sin supervisión en la planta industrial.",
+    hero_loc:"São Paulo, Brasil · Remoto en primer lugar", hero_email:"Correo",
+    scroll_hint:"Desliza para explorar",
+    about_eyebrow:"01 · Sobre mí", about_title:"Sobre mí",
+    about_text:"Ingeniero que trabaja en la intersección entre la inteligencia artificial y la automatización industrial. Máster en Computación Aplicada (enfoque en IA) por el IPT, actualmente instructor de formación profesional en Automatización Industrial y Mecatrónica en el SENAI. Construyo sistemas de extremo a extremo — desde firmware embebido y sensores hasta inferencia en la nube y dashboards — y sistemas autónomos de IA para empresas e industria.",
+    projects_eyebrow:"02 · Trabajos", projects_title:"Proyectos Destacados",
+    proj1_meta:"Investigación de maestría · IPT · Tesis publicada en SAPIENS/IPT, 2026",
+    proj1_text:"Un sistema de Internet de las Cosas Médicas que detecta fugas en redes hospitalarias de oxígeno y localiza el probable epicentro de la fuga. Nodos embebidos autónomos ESP8266/ESP32 publican presión, caudal y temperatura vía MQTT en AWS IoT Core; una función de AWS Lambda calcula un atributo wavelet y ejecuta un clasificador neuronal binario (DWNN); un motor de reglas heurístico fusiona las lecturas de varios nodos; una alarma local y un lazo PID siguen funcionando sin conexión a la nube. En un conjunto de prueba externo de 8,015 muestras, el clasificador alcanzó 98.40% de exactitud y un F1-score de 99.11%. Concebí y diseñé el estudio, construí el prototipo, recopilé y analicé los datos y escribí el artículo. El código, el modelo entrenado y los datos son públicos.",
+    stat_accuracy:"exactitud", stat_samples:"muestras de prueba", proj1_cta:"Ver código en GitHub →",
+    proj2_title:"Lux — Sistema Operativo Brasileño",
+    proj2_meta:"IPT · en alianza con Lenovo · Qt en Linux",
+    proj2_text:"Lux es un sistema operativo completo — un sistema mucho más grande que una sola aplicación. Trabajé en él en toda la pila: trabajo a nivel de kernel en Linux, desarrollo de sistema en C++ y Qt, scripts Bash y automatización, Docker y empaquetado de código abierto. Desarrollado en el IPT en alianza con Lenovo, Lux fue empaquetado como código abierto y fue el primer software con las lenguas indígenas Yengatu, Kaigang y Guaraní. También contribuí a su biblioteca de componentes reutilizables y sistema de diseño.",
+    proj3_title:"Ingeniería Autónoma de IA — Olimach", proj3_meta:"Proyectos independientes",
+    proj3_text:"Ingeniería autónoma de IA para empresas e industria en Olimach (olimach.com.br): agentes LLM con RAG y servidores MCP propios, aprendizaje automático y visión por computadora, medidos con un harness público de evaluación con 100 casos de reglas reales.",
+    proj4_title:"Automatización Industrial y Visión Artificial",
+    proj4_text:"Programación de PLC/HMI (Siemens TIA Portal) para máquinas de producción automatizadas, puesta en marcha y visión por computadora aplicada a etiquetadoras industriales con sensado SICK, incluida la configuración de cámaras OCR.",
+    exp_eyebrow:"03 · Trayectoria", exp_title:"Experiencia",
+    exp1:"<strong>Instructor de Formación Profesional III — Automatización Industrial y Mecatrónica</strong><br><span class=\"org\">SENAI São Paulo</span> · feb. 2025 — Actualidad · Presencial<span class=\"when\">Instructor de Formación Profesional III en el SENAI, especializado en educación tecnológica y desarrollo curricular. Actualmente parte de una iniciativa estratégica para ampliar la oferta de educación superior de la institución, trabajando con el equipo docente en el diseño y desarrollo de los planes de estudio de las nuevas carreras de Tecnólogo en Automatización y Control y en Mecatrónica, formando profesionales altamente calificados alineados con las demandas de la Industria 4.0.</span>",
+    exp2:"<strong>Ingeniero de Control y Automatización</strong><br><span class=\"org\">Teknovation</span> · oct. 2024 — feb. 2025<span class=\"when\">Desarrollé y puse en marcha programas de PLC/HMI desde cero usando Siemens TIA Portal para máquinas de producción automatizadas en entornos hospitalarios y farmacéuticos (máquina etiquetadora y unitizadora). Programé en Ladder, SFC, FBD y Structured Text; configuré pantallas HMI; diseñé diagramas eléctricos de mando y potencia (NR12); C++ en Linux para monitoreo y control de procesos.</span>",
+    exp3:"<strong>Ingeniero de Automatización y Control — Ingeniero e Investigador</strong><br><span class=\"org\">IPT (Instituto de Pesquisas Tecnológicas)</span> · jul. 2022 — jun. 2024 · Híbrido<span class=\"when\">Investigador júnior en el equipo de I+D que desarrolla sistemas operativos Linux en alianza con empresas privadas, especializado en interfaces de usuario, empaquetado .deb y gestión de repositorios Git. Usé Docker para optimizar la escalabilidad y la agilidad de despliegue de las aplicaciones, y Python, C++ y scripts shell para automatización de procesos y desarrollo de software. Trabajé en equipos ágiles usando XP y Scrum, con foco en soluciones que mejoran el rendimiento y la estabilidad de los sistemas.</span>",
+    exp4:"<strong>Técnico de Equipos Industriales</strong><br><span class=\"org\">Etipack America</span> · mar. 2022 — jun. 2022 · Presencial<span class=\"when\">Desarrollé y apliqué sistemas industriales automatizados usando PLC de Siemens, Mitsubishi, Rockwell, Omron y Schneider; comunicación industrial (Profinet/Ethernet, Profibus, Modbus); análisis de necesidades y requisitos de clientes, con comunicación empresarial y técnica orientada a la automatización industrial; formé equipos en el uso, aplicación y parametrización de máquinas automatizadas; resolví problemas de instrumentación; parametrización de variadores y cámaras OCR; soluciones de proyectos neumáticos.</span>",
+    edu_eyebrow:"04 · Formación", edu_title:"Formación",
+    edu1:"<strong>Máster en Computación Aplicada (enfoque en IA)</strong><br><span class=\"org\">IPT</span> · 2022 — mar. 2026<span class=\"when\">Tesis: A Peer-to-Peer Predictive System Based on Machine Learning for Monitoring Oxygen Leaks in Hospitals</span>",
+    edu2:"<strong>Ingeniería de Control y Automatización</strong><br><span class=\"org\">Universidade Paulista (UNIP)</span> · 2022",
+    edu3:"<strong>Técnico en Mecatrónica</strong><br><span class=\"org\">SENAI Mariano Ferraz</span> · 2019",
+    skills_eyebrow:"05 · Herramientas", skills_title:"Habilidades",
+    skills_note:"Seleccionadas de mi perfil de LinkedIn: las que coinciden con mi trabajo en IA, software y automatización industrial.",
+    skills_g1:"IA y Datos", skills_g2:"Software y Sistemas", skills_g3:"Automatización Industrial",
+    skills_g4:"Liderazgo y Formas de Trabajar", skills_g5:"Habilidades Blandas",
+    langs:"Idiomas: Portugués (nativo) · Inglés (avanzado) · Español (avanzado)",
+    pub_eyebrow:"06 · Investigación", pub_title:"Publicaciones y Logros",
+    pub1_meta:"Tesis de maestría, SAPIENS/IPT, 2026 · Primer autor",
+    cert_eyebrow:"07 · Credenciales", cert_title:"Certificaciones",
+    cert1:"<strong>Formação em Linux debugging</strong> — Embedded Labworks, nov. 2023 (24 horas) · <a href=\"certs/linux-debugging.pdf\">Ver certificado</a>",
+    cert2:"<strong>Docker: Criando containers sem dor de cabeça</strong> — Alura, abr. 2021 · <a href=\"https://cursos.alura.com.br/certificate/08e179d4-f0e6-4e30-a4be-b885132765a1\">Ver credencial</a>",
+    cert3:"<strong>Docker Swarm: Orquestrador de containers</strong> — Alura, nov. 2021 · <a href=\"https://cursos.alura.com.br/certificate/a3a7c76e-1859-4a58-bb27-c8497d571ac3\">Ver credencial</a>",
+    cert4:"<strong>Formação Machine Learning</strong> — Alura, nov. 2021 (80 horas) · <a href=\"https://cursos.alura.com.br/degree/certificate/a083316a-56e6-4bcd-9b04-7a67bcfc9ce9\">Ver credencial</a>",
+    cert5:"<strong>Formação Aprenda a programar em Python com Orientação a Objetos</strong> — Alura, nov. 2021 (100 horas) · <a href=\"https://cursos.alura.com.br/degree/certificate/b0f1c8cc-3082-43bf-9cd6-11e56266bec0\">Ver credencial</a>",
+    cert6:"<strong>Desafio Automação de Ponta a Ponta</strong> — Industrialismo, ago. 2026 (20 horas) · <a href=\"certs/desafio-automacao-ponta-a-ponta.pdf\">Ver certificado</a>",
+    cert7:"<strong>Concurso Acelera FIESP 2025, Etapa Ideação</strong> — Certificado de Participación, FIESP, ago. 2025",
+    cert8:"Certificaciones de Seguridad NR-10, NR-12, NR-18 · Industria 4.0 — SENAI (90 horas)",
+    footer_loc:"Cezar de Oliveira Machado · São Paulo, Brasil"
+  }};
+
+  /* Skill/tag chips: translated by their original English text; technical names stay. */
+  var CHIPS = {
+  pt: {"Generative AI":"IA Generativa","LLM Applications":"Aplicações LLM","Multi-Agent Systems":"Sistemas Multiagentes",
+    "AI Agents":"Agentes de IA","AI System Design":"Design de Sistemas de IA","Artificial Intelligence":"Inteligência Artificial",
+    "Machine Learning":"Aprendizado de Máquina","Data Analysis":"Análise de Dados","Data Modeling":"Modelagem de Dados",
+    "Web Scraping":"Web Scraping","Unit Testing":"Testes Unitários","Test-Driven Development":"Desenvolvimento Orientado a Testes",
+    "Linux Kernel":"Kernel Linux","Shell Script":"Shell Script","Packaging":"Empacotamento","Open Source":"Open Source",
+    "Automation":"Automação","Computer Vision":"Visão Computacional","PLC Programming":"Programação de CLP",
+    "HMI Programming":"Programação de IHM","Industrial Automation":"Automação Industrial","Process Automation":"Automação de Processos",
+    "Industry 4.0":"Indústria 4.0","Instrumentation":"Instrumentação","Robotics":"Robótica","Mechatronics":"Mecatrônica",
+    "Pneumatics":"Pneumática","Electronics":"Eletrônica","Agile Methodologies":"Metodologias Ágeis",
+    "Project Management":"Gestão de Projetos","Research & Development":"Pesquisa e Desenvolvimento",
+    "Team Leadership":"Liderança de Equipe","Communication":"Comunicação","Problem Solving":"Resolução de Problemas",
+    "Analytical Skills":"Habilidades Analíticas","Teamwork":"Trabalho em Equipe","Leadership":"Liderança",
+    "Multidisciplinary Teams":"Equipes Multidisciplinares","Software Development":"Desenvolvimento de Software","Debugging":"Depuração"},
+  es: {"Generative AI":"IA Generativa","LLM Applications":"Aplicaciones LLM","Multi-Agent Systems":"Sistemas Multiagente",
+    "AI Agents":"Agentes de IA","AI System Design":"Diseño de Sistemas de IA","Artificial Intelligence":"Inteligencia Artificial",
+    "Machine Learning":"Aprendizaje Automático","Data Analysis":"Análisis de Datos","Data Modeling":"Modelado de Datos",
+    "Web Scraping":"Web Scraping","Unit Testing":"Pruebas Unitarias","Test-Driven Development":"Desarrollo Guiado por Pruebas",
+    "Linux Kernel":"Kernel Linux","Shell Script":"Shell Script","Packaging":"Empaquetado","Open Source":"Código Abierto",
+    "Automation":"Automatización","Computer Vision":"Visión por Computadora","PLC Programming":"Programación de PLC",
+    "HMI Programming":"Programación de HMI","Industrial Automation":"Automatización Industrial","Process Automation":"Automatización de Procesos",
+    "Industry 4.0":"Industria 4.0","Instrumentation":"Instrumentación","Robotics":"Robótica","Mechatronics":"Mecatrónica",
+    "Pneumatics":"Neumática","Electronics":"Electrónica","Agile Methodologies":"Metodologías Ágiles",
+    "Project Management":"Gestión de Proyectos","Research & Development":"Investigación y Desarrollo",
+    "Team Leadership":"Liderazgo de Equipo","Communication":"Comunicación","Problem Solving":"Resolución de Problemas",
+    "Analytical Skills":"Habilidades Analíticas","Teamwork":"Trabajo en Equipo","Leadership":"Liderazgo",
+    "Multidisciplinary Teams":"Equipos Multidisciplinarios","Software Development":"Desarrollo de Software","Debugging":"Depuración"}
+  };
+
+  var HTML_LANG = {en:"en", pt:"pt-BR", es:"es"};
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var original = {_title: document.title, _desc: metaDesc ? metaDesc.getAttribute('content') : ''};
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    original[el.getAttribute('data-i18n')] = el.textContent;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    original[el.getAttribute('data-i18n-html')] = el.innerHTML;
+  });
+  var chips = document.querySelectorAll('.skills span, .tags span');
+  chips.forEach(function(el){ el.dataset.enText = el.textContent; });
+
+  function apply(lang){
+    if (!HTML_LANG[lang]) lang = 'en';
+    var dict = lang === 'en' ? original : I18N[lang];
+    document.documentElement.lang = HTML_LANG[lang];
+    document.title = dict._title;
+    if (metaDesc) metaDesc.setAttribute('content', dict._desc);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-html')];
+      if (v != null) el.innerHTML = v;
+    });
+    chips.forEach(function(el){
+      var en = el.dataset.enText;
+      el.textContent = lang === 'en' ? en : ((CHIPS[lang] && CHIPS[lang][en]) || en);
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      var active = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    try { localStorage.setItem('portfolio-lang', lang); } catch(e) {}
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('portfolio-lang'); } catch(e) {}
+  apply(saved || 'en');
+})();
+</script>
 
 <script>
 /* Reveal on scroll + progress + dots (works with or without WebGL) */
