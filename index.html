@@ -5,102 +5,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Cezar de Oliveira Machado — AI & Automation Engineer. M.Sc. in Applied Computing (AI) from IPT. I build end-to-end AI systems, from IoT sensors to ML models in production.">
 <title>Cezar de Oliveira Machado — AI &amp; Automation Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #16213e;
-    --navy-deep: #0f172a;
-    --orange: #f97316;
-    --orange-soft: #fff7ed;
-    --sky: #7dd3fc;
-    --ink: #1a1a2e;
-    --muted: #64748b;
-    --line: #e5e7eb;
-    --bg: #f7f7fa;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
-  a { color: #0369a1; }
+:root{
+  --navy:#0f172a; --navy2:#16213e; --orange:#f97316; --orange2:#fb923c;
+  --sky:#7dd3fc; --ink:#e8eef7; --muted:#a8b6c8; --glass:rgba(15,23,42,.62);
+  --glass2:rgba(22,33,62,.55); --line:rgba(125,211,252,.18); --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#070d1a;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 600px at 85% -10%,rgba(249,115,22,.20),transparent 60%),
+  radial-gradient(1000px 700px at -10% 40%,rgba(14,116,233,.22),transparent 60%),
+  linear-gradient(180deg,#070d1a,#0f172a 45%,#0a1122)}
+#bg3d{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block;pointer-events:none}
+a{color:var(--sky)}
+::selection{background:var(--orange);color:#fff}
 
-  /* Hero */
-  header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1e3a5f 100%); color: #fff; padding: 4rem 1.5rem 3.5rem; text-align: center; }
-  header img.photo { width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 4px solid var(--orange); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
-  header .eyebrow { color: var(--orange); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; }
-  header h1 { font-size: 2.6rem; letter-spacing: -0.5px; margin-top: 0.6rem; line-height: 1.15; }
-  header p.role { color: var(--sky); font-size: 1.25rem; margin-top: 0.5rem; font-weight: 600; }
-  header p.tagline { color: #e2e8f0; font-size: 1.08rem; max-width: 620px; margin: 1rem auto 0; }
-  header p.tagline strong { color: var(--orange); }
-  header p.loc { color: #94a3b8; margin-top: 0.7rem; font-size: 0.95rem; }
-  header .links { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
-  header .links a { border-radius: 999px; padding: 0.55rem 1.3rem; text-decoration: none; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--sky); color: #fff; transition: all 0.15s ease; }
-  header .links a:hover { background: var(--sky); color: var(--navy); }
-  header .links a.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
-  header .links a.primary:hover { background: #ea580c; border-color: #ea580c; color: #fff; }
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--orange),var(--sky))}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:.8rem clamp(1rem,4vw,2.5rem);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(7,13,26,.75),rgba(7,13,26,0))}
+nav.top .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none}
+nav.top .brand b{color:var(--orange)}
+nav.top .links{display:flex;gap:1.1rem;font-size:.9rem}
+nav.top .links a{color:var(--muted);text-decoration:none;font-weight:600}
+nav.top .links a:hover{color:#fff}
+@media(max-width:640px){nav.top .links{display:none}}
+.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:.65rem}
+.dots a{width:9px;height:9px;border-radius:50%;background:rgba(168,182,200,.35);transition:all .3s}
+.dots a.active{background:var(--orange);transform:scale(1.45);box-shadow:0 0 12px rgba(249,115,22,.8)}
+@media(max-width:640px){.dots{display:none}}
 
-  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-  section { margin-bottom: 3rem; }
-  h2 { font-size: 1.5rem; color: var(--navy); padding-bottom: 0.4rem; margin-bottom: 1.2rem; border-bottom: 3px solid var(--orange); display: inline-block; }
-  h3.group { color: var(--navy); font-size: 1.05rem; margin: 1.2rem 0 0.5rem; }
-  h3.group::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--orange); border-radius: 2px; margin-right: 0.5rem; }
+/* layout */
+main{max-width:920px;margin:0 auto;padding:0 clamp(1rem,4vw,1.5rem) 5rem;position:relative}
+section{padding:clamp(3.5rem,9vh,6rem) 0 1rem;scroll-margin-top:4rem}
+.eyebrow{color:var(--orange);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);color:#fff;margin:.4rem 0 1.4rem}
+h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;margin-top:.55rem;background:linear-gradient(90deg,var(--orange),var(--sky))}
+h3.group{color:#fff;font-size:1.05rem;margin:1.4rem 0 .6rem}
+h3.group::before{content:"";display:inline-block;width:8px;height:8px;background:var(--orange);border-radius:2px;margin-right:.55rem}
 
-  .card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--orange); border-radius: 12px; padding: 1.4rem 1.5rem; margin-bottom: 1.1rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10); }
-  .card h3 { font-size: 1.15rem; color: var(--navy); }
-  .card h3 a { color: #0369a1; text-decoration: none; }
-  .card h3 a:hover { text-decoration: underline; }
-  .meta { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0.6rem; }
-  .stats { display: flex; flex-wrap: wrap; gap: 1.4rem; margin: 0.9rem 0 0.2rem; }
-  .stats div b { display: block; font-size: 1.35rem; color: var(--orange); line-height: 1.2; }
-  .stats div span { font-size: 0.82rem; color: var(--muted); }
-  .cta-link { display: inline-block; margin-top: 0.9rem; font-weight: 600; color: var(--orange); text-decoration: none; }
-  .cta-link:hover { text-decoration: underline; }
-  .tags { margin-top: 0.8rem; }
-  .tags span { display: inline-block; background: #e0f2fe; color: #075985; border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.82rem; margin: 0.15rem 0.15rem 0 0; }
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
 
-  ul.timeline { list-style: none; }
-  ul.timeline li { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.9rem; }
-  ul.timeline .when { color: var(--muted); font-size: 0.88rem; }
-  ul.timeline strong { color: var(--navy); }
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:6rem}
+.hero img.photo{width:148px;height:148px;object-fit:cover;border-radius:50%;border:3px solid var(--orange);
+  box-shadow:0 0 0 8px rgba(249,115,22,.12),0 18px 50px rgba(0,0,0,.55);margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.02em;color:#fff;max-width:12ch}
+.hero .role{color:var(--sky);font-size:clamp(1.15rem,3vw,1.5rem);font-weight:600;margin-top:.7rem;font-family:"Space Grotesk",sans-serif}
+.hero .tagline{color:#dbe6f4;font-size:clamp(1.02rem,2.4vw,1.2rem);max-width:620px;margin-top:1rem}
+.hero .tagline strong{color:var(--orange2)}
+.hero .loc{color:var(--muted);margin-top:.8rem;font-size:.95rem}
+.links-row{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.65rem}
+.links-row a{border-radius:999px;padding:.6rem 1.35rem;text-decoration:none;font-size:.95rem;font-weight:600;
+  border:1px solid rgba(125,211,252,.55);color:#fff;background:rgba(15,23,42,.45);backdrop-filter:blur(8px);transition:all .2s}
+.links-row a:hover{background:var(--sky);color:var(--navy);transform:translateY(-2px)}
+.links-row a.primary{background:var(--orange);border-color:var(--orange)}
+.links-row a.primary:hover{background:#ea580c;color:#fff}
+.scroll-hint{margin-top:3.2rem;color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+.scroll-hint::after{content:"↓";color:var(--orange);animation:bob 1.8s ease-in-out infinite;font-size:1rem}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
-  .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .skills span { background: var(--navy); color: #fff; border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.88rem; }
-  .skills span.hot { background: var(--orange); }
-  .note { color: #475569; margin-bottom: 1rem; }
-  .langs { margin-top: 1.2rem; color: #475569; }
+/* glass cards */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.6rem;margin-bottom:1.15rem;
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 18px 45px rgba(0,0,0,.35);transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(249,115,22,.45)}
+.card h3{font-size:1.2rem;color:#fff}
+.card h3 a{color:#fff;text-decoration:none}
+.card h3 a:hover{color:var(--sky)}
+.card p{color:#cfdaea}
+.card p+p{margin-top:.9rem}
+.meta{color:var(--muted)!important;font-size:.9rem;margin:.3rem 0 .7rem}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin:1rem 0 .2rem}
+.stats div b{display:block;font-size:1.5rem;color:var(--orange2);line-height:1.2;font-family:"Space Grotesk",sans-serif}
+.stats div span{font-size:.82rem;color:var(--muted)}
+.cta-link{display:inline-block;margin-top:.9rem;font-weight:600;color:var(--orange2);text-decoration:none}
+.cta-link:hover{text-decoration:underline}
+.tags{margin-top:.85rem}
+.tags span{display:inline-block;background:rgba(125,211,252,.12);color:#bae6fd;border:1px solid rgba(125,211,252,.25);
+  border-radius:999px;padding:.15rem .7rem;font-size:.82rem;margin:.15rem .15rem 0 0}
+.about-card p{font-size:1.08rem}
 
-  footer { background: var(--navy-deep); color: #94a3b8; text-align: center; font-size: 0.9rem; padding: 2rem 1rem; }
-  footer a { color: var(--sky); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
+/* timeline */
+ul.timeline{list-style:none;position:relative;padding-left:1.6rem}
+ul.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--orange),rgba(125,211,252,.15))}
+ul.timeline li{position:relative;background:var(--glass2);border:1px solid var(--line);border-radius:16px;
+  padding:1.1rem 1.3rem;margin-bottom:1rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ul.timeline li::before{content:"";position:absolute;left:calc(-1.6rem + 1px);top:1.35rem;width:14px;height:14px;border-radius:50%;
+  background:var(--navy);border:3px solid var(--orange);box-shadow:0 0 14px rgba(249,115,22,.65)}
+ul.timeline strong{color:#fff;font-family:"Space Grotesk",sans-serif}
+ul.timeline .org{color:var(--sky);font-weight:600}
+ul.timeline .when{display:block;color:var(--muted);font-size:.9rem;margin-top:.35rem}
 
-  @media (max-width: 560px) {
-    header h1 { font-size: 2rem; }
-    header p.tagline { font-size: 1rem; }
-  }
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:.45rem}
+.skills span{background:rgba(22,33,62,.75);color:#e2e8f0;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .9rem;font-size:.88rem;transition:all .2s}
+.skills span:hover{border-color:var(--sky);transform:translateY(-2px)}
+.skills span.hot{background:linear-gradient(135deg,var(--orange),#ea580c);border-color:transparent;color:#fff;font-weight:600}
+.note{color:var(--muted);margin-bottom:.6rem}
+.langs{margin-top:1.4rem;color:#cfdaea}
+footer{position:relative;text-align:center;color:var(--muted);font-size:.92rem;padding:2.5rem 1rem 3rem;
+  border-top:1px solid var(--line);background:rgba(7,13,26,.55);backdrop-filter:blur(10px)}
+footer a{color:var(--sky);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .scroll-hint::after{animation:none}
+  .card,.links-row a,.skills span{transition:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <img class="photo" src="photo.png" alt="Cezar de Oliveira Machado">
-  <p class="eyebrow">Portfolio</p>
-  <h1>Cezar de Oliveira Machado</h1>
-  <p class="role">AI &amp; Automation Engineer</p>
-  <p class="tagline">I build end-to-end AI systems — <strong>from IoT sensors to ML models in production</strong> — and automation that runs unattended on the factory floor.</p>
-  <p class="loc">São Paulo, Brazil · Remote-first</p>
+<div id="progress"></div>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<nav class="top">
+  <a class="brand" href="#top">Cezar<b>.</b>Machado</a>
   <div class="links">
-    <a class="primary" href="https://github.com/cezlom">GitHub</a>
-    <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a>
-    <a href="mailto:cezaromachado@gmail.com">Email</a>
-    <a href="https://lattes.cnpq.br/8413534453024161">Lattes</a>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+    <a href="#skills">Skills</a><a href="#publications">Publications</a><a href="#certifications">Certifications</a>
   </div>
-</header>
-<main>
-  <section>
-    <h2>About</h2>
-    <p>Engineer working at the intersection of artificial intelligence and industrial automation. M.Sc. in Applied Computing (AI focus) from IPT, currently a vocational training instructor in Industrial Automation and Mechatronics at SENAI. I build end-to-end systems — from edge firmware and sensors to cloud inference and dashboards — and autonomous AI systems for companies and industry.</p>
+</nav>
+<div class="dots" aria-hidden="true">
+  <a href="#top" data-dot="top"></a><a href="#about" data-dot="about"></a><a href="#projects" data-dot="projects"></a>
+  <a href="#experience" data-dot="experience"></a><a href="#education" data-dot="education"></a>
+  <a href="#skills" data-dot="skills"></a><a href="#publications" data-dot="publications"></a>
+  <a href="#certifications" data-dot="certifications"></a>
+</div>
+
+<main id="top">
+  <section class="hero" data-scene="0">
+    <img class="photo reveal" src="photo.png" alt="Cezar de Oliveira Machado">
+    <p class="eyebrow reveal d1">Portfolio</p>
+    <h1 class="reveal d1">Cezar de Oliveira Machado</h1>
+    <p class="role reveal d2">AI &amp; Automation Engineer</p>
+    <p class="tagline reveal d2">I build end-to-end AI systems — <strong>from IoT sensors to ML models in production</strong> — and automation that runs unattended on the factory floor.</p>
+    <p class="loc reveal d3">São Paulo, Brazil · Remote-first</p>
+    <div class="links-row reveal d3">
+      <a class="primary" href="https://github.com/cezlom">GitHub</a>
+      <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a>
+      <a href="mailto:cezaromachado@gmail.com">Email</a>
+      <a href="https://lattes.cnpq.br/8413534453024161">Lattes</a>
+    </div>
+    <p class="scroll-hint reveal d3">Scroll to explore</p>
   </section>
 
-  <section>
-    <h2>Featured Projects</h2>
-    <div class="card">
+  <section id="about" data-scene="1">
+    <p class="eyebrow reveal">01 · About</p>
+    <h2 class="reveal">About</h2>
+    <div class="card about-card reveal">
+      <p>Engineer working at the intersection of artificial intelligence and industrial automation. M.Sc. in Applied Computing (AI focus) from IPT, currently a vocational training instructor in Industrial Automation and Mechatronics at SENAI. I build end-to-end systems — from edge firmware and sensors to cloud inference and dashboards — and autonomous AI systems for companies and industry.</p>
+    </div>
+  </section>
+
+  <section id="projects" data-scene="2">
+    <p class="eyebrow reveal">02 · Work</p>
+    <h2 class="reveal">Featured Projects</h2>
+    <div class="card reveal">
       <h3><a href="https://github.com/cezlom/P2P_Leak_Detection">Peer-to-Peer Predictive Monitoring of Hospital Oxygen Leaks</a></h3>
       <p class="meta">Master's research · IPT · Dissertation published in SAPIENS/IPT, 2026</p>
       <p>An Internet of Medical Things system that detects leaks in hospital oxygen networks and locates the probable leak epicenter. Autonomous ESP8266/ESP32 edge nodes publish pressure, flow and temperature via MQTT to AWS IoT Core; an AWS Lambda function computes a wavelet attribute and runs a binary neural classifier (DWNN); a heuristic rule engine fuses readings from several nodes; a local alarm and PID loop keep working without cloud connectivity. On an external test set of 8,015 samples the classifier reached 98.40% accuracy and a 99.11% F1-score. I conceived and designed the study, built the prototype, collected and analyzed the data, and wrote the paper. Code, trained model and data are public.</p>
@@ -112,19 +186,19 @@
       <a class="cta-link" href="https://github.com/cezlom/P2P_Leak_Detection">View code on GitHub →</a>
       <div class="tags"><span>Python</span><span>Machine Learning</span><span>ESP32 / ESP8266</span><span>MQTT</span><span>AWS IoT Core</span><span>AWS Lambda</span><span>DynamoDB</span><span>QuickSight</span></div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>Lux — Brazilian Operating System</h3>
       <p class="meta">IPT · in partnership with Lenovo · Qt on Linux</p>
       <p>Lux is a full operating system — a much larger system than a single application. I worked on it across the stack: kernel-level work on Linux, system development in C++ and Qt, Bash scripting and automation, Docker, and open-source packaging. Developed at IPT in partnership with Lenovo, Lux was packaged as open source and was the first software with the indigenous languages Yengatu, Kaigang and Guarani. I also contributed to its reusable component library and design system.</p>
       <div class="tags"><span>C++</span><span>Qt</span><span>Linux Kernel</span><span>Docker</span><span>Bash</span><span>Open Source</span><span>Packaging</span></div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>Autonomous AI Engineering — Olimach</h3>
       <p class="meta">Independent projects</p>
       <p>Autonomous AI engineering for companies and industry at Olimach (olimach.com.br): LLM agents with RAG and my own MCP servers, machine learning and computer vision, measured with a public evaluation harness of 100 real-rule cases.</p>
       <div class="tags"><span>AI Agents</span><span>Automation</span><span>Python</span></div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>Industrial Automation &amp; Machine Vision</h3>
       <p class="meta">Etipack America · Teknovation</p>
       <p>PLC/HMI programming (Siemens TIA Portal) for automated production machines, commissioning, and computer vision applied to industrial labelers with SICK sensing, including OCR camera configuration.</p>
@@ -132,64 +206,68 @@
     </div>
   </section>
 
-  <section>
-    <h2>Experience</h2>
+  <section id="experience" data-scene="3">
+    <p class="eyebrow reveal">03 · Career</p>
+    <h2 class="reveal">Experience</h2>
     <ul class="timeline">
-      <li><strong>Vocational Training Instructor III — Industrial Automation &amp; Mechatronics</strong><br>SENAI São Paulo · Feb 2025 — Present · On-site<br><span class="when">Vocational Training Instructor III at SENAI, specializing in technology education and curriculum development. Currently part of a strategic initiative to expand the institution's higher-education portfolio, working with the teaching team to design and develop the curricula for the new Technologist degrees in Automation and Control and in Mechatronics, training highly qualified professionals aligned with the demands of Industry 4.0.</span></li>
-      <li><strong>Control &amp; Automation Engineer</strong><br>Teknovation · Oct 2024 — Feb 2025<br><span class="when">Developed and commissioned PLC/HMI programs from scratch using Siemens TIA Portal for automated production machines in hospital and pharmaceutical environments (labeling machine and unitizer machine). Programmed in Ladder, SFC, FBD and Structured Text; configured HMI screens; designed electrical control and power diagrams (NR12); C++ on Linux for monitoring and process control.</span></li>
-      <li><strong>Automation and Control Engineer — Engineer &amp; Researcher</strong><br>IPT (Instituto de Pesquisas Tecnológicas) · Jul 2022 — Jun 2024 · Hybrid<br><span class="when">Junior researcher on the R&amp;D team developing Linux operating systems in partnership with private companies, specializing in user interfaces, .deb packaging and Git repository management. Used Docker to optimize application scalability and deployment agility, and Python, C++ and shell scripts for process automation and software development. Worked in agile teams using XP and Scrum, focused on solutions that improve system performance and stability.</span></li>
-      <li><strong>Industrial Equipment Technician</strong><br>Etipack America · Mar 2022 — Jun 2022 · On-site<br><span class="when">Developed and applied automated industrial systems using PLCs from Siemens, Mitsubishi, Rockwell, Omron and Schneider; industrial communication (Profinet/Ethernet, Profibus, Modbus); client needs and requirements analysis, with business and technical communication focused on industrial automation; trained teams on the use, application and parameterization of automated machines; solved instrumentation problems; inverter parameterization and OCR cameras; pneumatic project solutions.</span></li>
+      <li class="reveal"><strong>Vocational Training Instructor III — Industrial Automation &amp; Mechatronics</strong><br><span class="org">SENAI São Paulo</span> · Feb 2025 — Present · On-site<span class="when">Vocational Training Instructor III at SENAI, specializing in technology education and curriculum development. Currently part of a strategic initiative to expand the institution's higher-education portfolio, working with the teaching team to design and develop the curricula for the new Technologist degrees in Automation and Control and in Mechatronics, training highly qualified professionals aligned with the demands of Industry 4.0.</span></li>
+      <li class="reveal"><strong>Control &amp; Automation Engineer</strong><br><span class="org">Teknovation</span> · Oct 2024 — Feb 2025<span class="when">Developed and commissioned PLC/HMI programs from scratch using Siemens TIA Portal for automated production machines in hospital and pharmaceutical environments (labeling machine and unitizer machine). Programmed in Ladder, SFC, FBD and Structured Text; configured HMI screens; designed electrical control and power diagrams (NR12); C++ on Linux for monitoring and process control.</span></li>
+      <li class="reveal"><strong>Automation and Control Engineer — Engineer &amp; Researcher</strong><br><span class="org">IPT (Instituto de Pesquisas Tecnológicas)</span> · Jul 2022 — Jun 2024 · Hybrid<span class="when">Junior researcher on the R&amp;D team developing Linux operating systems in partnership with private companies, specializing in user interfaces, .deb packaging and Git repository management. Used Docker to optimize application scalability and deployment agility, and Python, C++ and shell scripts for process automation and software development. Worked in agile teams using XP and Scrum, focused on solutions that improve system performance and stability.</span></li>
+      <li class="reveal"><strong>Industrial Equipment Technician</strong><br><span class="org">Etipack America</span> · Mar 2022 — Jun 2022 · On-site<span class="when">Developed and applied automated industrial systems using PLCs from Siemens, Mitsubishi, Rockwell, Omron and Schneider; industrial communication (Profinet/Ethernet, Profibus, Modbus); client needs and requirements analysis, with business and technical communication focused on industrial automation; trained teams on the use, application and parameterization of automated machines; solved instrumentation problems; inverter parameterization and OCR cameras; pneumatic project solutions.</span></li>
     </ul>
   </section>
 
-  <section>
-    <h2>Education</h2>
+  <section id="education" data-scene="4">
+    <p class="eyebrow reveal">04 · Formation</p>
+    <h2 class="reveal">Education</h2>
     <ul class="timeline">
-      <li><strong>M.Sc. Applied Computing (AI focus)</strong><br>IPT · 2022 — Mar 2026<br><span class="when">Thesis: A Peer-to-Peer Predictive System Based on Machine Learning for Monitoring Oxygen Leaks in Hospitals</span></li>
-      <li><strong>B.Eng. Control &amp; Automation Engineering</strong><br>Universidade Paulista (UNIP) · 2022</li>
-      <li><strong>Technical Degree in Mechatronics</strong><br>SENAI Mariano Ferraz · 2019</li>
+      <li class="reveal"><strong>M.Sc. Applied Computing (AI focus)</strong><br><span class="org">IPT</span> · 2022 — Mar 2026<span class="when">Thesis: A Peer-to-Peer Predictive System Based on Machine Learning for Monitoring Oxygen Leaks in Hospitals</span></li>
+      <li class="reveal"><strong>B.Eng. Control &amp; Automation Engineering</strong><br><span class="org">Universidade Paulista (UNIP)</span> · 2022</li>
+      <li class="reveal"><strong>Technical Degree in Mechatronics</strong><br><span class="org">SENAI Mariano Ferraz</span> · 2019</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Skills</h2>
-    <p class="note">Selected from my LinkedIn profile — the ones that match my work in AI, software and industrial automation.</p>
-    <h3 class="group">AI &amp; Data</h3>
-    <div class="skills">
+  <section id="skills" data-scene="5">
+    <p class="eyebrow reveal">05 · Toolbox</p>
+    <h2 class="reveal">Skills</h2>
+    <p class="note reveal">Selected from my LinkedIn profile — the ones that match my work in AI, software and industrial automation.</p>
+    <h3 class="group reveal">AI &amp; Data</h3>
+    <div class="skills reveal">
       <span class="hot">Generative AI</span><span class="hot">LLM Applications</span><span class="hot">Multi-Agent Systems</span><span class="hot">AI Agents</span><span class="hot">AI System Design</span>
       <span>Artificial Intelligence</span><span>Machine Learning</span><span>Scikit-Learn</span><span>Pandas</span>
       <span>Data Analysis</span><span>Big Data</span><span>Data Modeling</span><span>SQL</span>
       <span>Web Scraping</span><span>Unit Testing</span><span>Test-Driven Development</span>
     </div>
-    <h3 class="group">Software &amp; Systems</h3>
-    <div class="skills">
+    <h3 class="group reveal">Software &amp; Systems</h3>
+    <div class="skills reveal">
       <span>Python</span><span>C++</span><span>C</span><span>Qt</span><span>Linux</span><span>Linux Kernel</span><span>Bash</span>
       <span>Shell Script</span><span>Git</span><span>Docker</span><span>MQTT</span><span>TCP/IP</span>
       <span>Software Development</span><span>Debugging</span><span>Jira</span><span>AWS IoT</span><span>ESP32 / ESP8266</span>
     </div>
-    <h3 class="group">Industrial Automation</h3>
-    <div class="skills">
+    <h3 class="group reveal">Industrial Automation</h3>
+    <div class="skills reveal">
       <span>PLC Programming</span><span>HMI Programming</span><span>SCADA</span><span>Profibus</span>
       <span>Siemens TIA Portal</span><span>Ladder / SFC / FBD / ST</span><span>Profinet / Modbus</span>
       <span>Industrial Automation</span><span>Process Automation</span><span>Industry 4.0</span>
       <span>Instrumentation</span><span>Robotics</span><span>Mechatronics</span><span>Pneumatics</span><span>Electronics</span><span>Computer Vision</span>
     </div>
-    <h3 class="group">Leadership &amp; Ways of Working</h3>
-    <div class="skills">
+    <h3 class="group reveal">Leadership &amp; Ways of Working</h3>
+    <div class="skills reveal">
       <span>Agile Methodologies</span><span>Scrum</span><span>Kanban</span><span>XP</span>
       <span>Project Management</span><span>Research &amp; Development</span><span>Team Leadership</span>
     </div>
-    <h3 class="group">Soft Skills</h3>
-    <div class="skills">
+    <h3 class="group reveal">Soft Skills</h3>
+    <div class="skills reveal">
       <span>Communication</span><span>Problem Solving</span><span>Analytical Skills</span>
       <span>Teamwork</span><span>Leadership</span><span>Multidisciplinary Teams</span>
     </div>
-    <p class="langs">Languages: Portuguese (native) · English (advanced) · Spanish (advanced)</p>
+    <p class="langs reveal">Languages: Portuguese (native) · English (advanced) · Spanish (advanced)</p>
   </section>
 
-  <section>
-    <h2>Publications &amp; Achievements</h2>
-    <div class="card">
+  <section id="publications" data-scene="6">
+    <p class="eyebrow reveal">06 · Research</p>
+    <h2 class="reveal">Publications &amp; Achievements</h2>
+    <div class="card reveal">
       <p><strong>Peer-to-Peer predictive monitoring of hospital oxygen leaks using the Internet of Medical Things and machine learning</strong><br><span class="meta">Master's dissertation, SAPIENS/IPT, 2026 · First author</span></p>
       <p><strong>Feasibility Study for Detecting Shallow Landslides</strong><br><span class="meta">IEEE ISC2, 2021 · DOI: 10.1109/ISC253183.2021.9562839</span></p>
       <p><strong>Hackathon — FIESP: Racial Context Detection in Digital Interactions using Large Language Models (LLMs)</strong></p>
@@ -197,9 +275,10 @@
     </div>
   </section>
 
-  <section>
-    <h2>Certifications</h2>
-    <div class="card">
+  <section id="certifications" data-scene="7">
+    <p class="eyebrow reveal">07 · Credentials</p>
+    <h2 class="reveal">Certifications</h2>
+    <div class="card reveal">
       <p><strong>Formação em Linux debugging</strong> — Embedded Labworks, Nov 2023 (24 hours) · <a href="certs/linux-debugging.pdf">View certificate</a></p>
       <p><strong>Docker: Criando containers sem dor de cabeça</strong> — Alura, Apr 2021 · <a href="https://cursos.alura.com.br/certificate/08e179d4-f0e6-4e30-a4be-b885132765a1">View credential</a></p>
       <p><strong>Docker Swarm: Orquestrador de containers</strong> — Alura, Nov 2021 · <a href="https://cursos.alura.com.br/certificate/a3a7c76e-1859-4a58-bb27-c8497d571ac3">View credential</a></p>
@@ -214,5 +293,177 @@
 <footer>
   Cezar de Oliveira Machado · São Paulo, Brazil · <a href="https://www.linkedin.com/in/cezaromachado">LinkedIn</a> · <a href="https://github.com/cezlom">GitHub</a>
 </footer>
+
+<script>
+/* Reveal on scroll + progress + dots (works with or without WebGL) */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  var bar = document.getElementById('progress');
+  var dots = document.querySelectorAll('.dots a');
+  var sections = document.querySelectorAll('section[data-scene]');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    var current = 'top';
+    sections.forEach(function(s){
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.45) current = s.id || 'top';
+    });
+    dots.forEach(function(d){ d.classList.toggle('active', d.getAttribute('data-dot') === current); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+/* Three.js scrollytelling background: a particle network that reorganizes per section.
+   Falls back silently (content stays readable) if WebGL/CDN fails. */
+try {
+  const THREE = await import('three');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('bg3d');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x070d1a, 0.045);
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 100);
+
+  const isMobile = Math.min(window.innerWidth, window.innerHeight) < 640;
+  const N = isMobile ? 650 : 1200;
+  const rand = (a,b)=>a+Math.random()*(b-a);
+
+  /* ---- formations: one target cloud per section ---- */
+  function sphere(){ const p=[]; for(let i=0;i<N;i++){ const t=Math.acos(2*Math.random()-1), ph=Math.random()*Math.PI*2, r=rand(2.6,3.4);
+    p.push(r*Math.sin(t)*Math.cos(ph), r*Math.cos(t)*0.82, r*Math.sin(t)*Math.sin(ph)); } return p; }
+  function torus(){ const p=[]; for(let i=0;i<N;i++){ const u=Math.random()*Math.PI*2, v=Math.random()*Math.PI*2, R=3.1, r=rand(.7,1.15);
+    p.push((R+r*Math.cos(v))*Math.cos(u), r*Math.sin(v), (R+r*Math.cos(v))*Math.sin(u)); } return p; }
+  function grid(){ const p=[], side=Math.ceil(Math.sqrt(N)); for(let i=0;i<N;i++){ const x=(i%side)/side-0.5, y=Math.floor(i/side)/side-0.5;
+    p.push(x*11, Math.sin(x*9)*Math.cos(y*9)*0.9 + rand(-.15,.15), y*7); } return p; }
+  function helix(){ const p=[]; for(let i=0;i<N;i++){ const t=i/N, a=t*Math.PI*10, strand=i%2?0:Math.PI, r=rand(1.5,2.0);
+    p.push(Math.cos(a+strand)*r, (t-0.5)*8.5, Math.sin(a+strand)*r); } return p; }
+  function rings(){ const p=[]; for(let i=0;i<N;i++){ const ring=i%4, a=Math.random()*Math.PI*2, r=1.4+ring*0.95+rand(-.12,.12);
+    p.push(Math.cos(a)*r, (ring-1.5)*0.55+rand(-.1,.1), Math.sin(a)*r); } return p; }
+  function cloud(){ const p=[]; for(let i=0;i<N;i++){ const a=Math.random()*Math.PI*2, r=Math.pow(Math.random(),.6)*5.2;
+    p.push(Math.cos(a)*r, rand(-2.4,2.4)*(1-r/7), Math.sin(a)*r*0.55); } return p; }
+  function wave(){ const p=[]; for(let i=0;i<N;i++){ const x=rand(-6,6), z=rand(-3.4,3.4);
+    p.push(x, Math.sin(x*1.1)*Math.cos(z*1.4)*1.15, z); } return p; }
+  function burst(){ const p=[]; for(let i=0;i<N;i++){ const t=Math.acos(2*Math.random()-1), ph=Math.random()*Math.PI*2, r=rand(1.2,4.6);
+    p.push(r*Math.sin(t)*Math.cos(ph), r*Math.cos(t)*0.75, r*Math.sin(t)*Math.sin(ph)); } return p; }
+  const formations = [sphere(), torus(), grid(), helix(), rings(), cloud(), wave(), burst()]
+    .map(a=>new Float32Array(a));
+
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(formations[0]);
+  const col = new Float32Array(N*3);
+  const cOrange = new THREE.Color(0xf97316), cSky = new THREE.Color(0x7dd3fc), cWhite = new THREE.Color(0xe2e8f0), tmp = new THREE.Color();
+  for(let i=0;i<N;i++){ const m=Math.random(); tmp.copy(m<.28?cOrange:(m<.8?cSky:cWhite)).multiplyScalar(rand(.55,1.15));
+    col[i*3]=tmp.r; col[i*3+1]=tmp.g; col[i*3+2]=tmp.b; }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+  const points = new THREE.Points(geo, new THREE.PointsMaterial({size:isMobile?0.055:0.045, vertexColors:true,
+    transparent:true, opacity:0.9, depthWrite:false, blending:THREE.AdditiveBlending}));
+  scene.add(points);
+
+  /* wireframe core + orbit rings */
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),
+    new THREE.MeshBasicMaterial({color:0x38bdf8, wireframe:true, transparent:true, opacity:0.16}));
+  scene.add(core);
+  const ringMat = new THREE.LineBasicMaterial({color:0xf97316, transparent:true, opacity:0.35});
+  const ringsGroup = new THREE.Group();
+  [2.3,2.9,3.5].forEach((r,i)=>{
+    const pts=[]; for(let a=0;a<=90;a++){ const t=a/90*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(t)*r,0,Math.sin(t)*r)); }
+    const ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat);
+    ring.rotation.set(0.9+i*0.35, i*0.7, 0.3*i); ringsGroup.add(ring);
+  });
+  scene.add(ringsGroup);
+
+  /* camera waypoints per section: [x,y,z, lookY] */
+  const camPath = [
+    [0,0.4,10.5,0],[3.4,1.2,9,0],[-3.6,0.6,9.5,0],[2.8,2.2,9.5,0],
+    [-2.6,-0.6,9,0],[0,1.6,11,0],[3.2,-1.2,9.5,0],[0,0.2,12.5,0]
+  ];
+
+  let targetScene = 0, blend = 1, from = formations[0], to = formations[0];
+  let mouseX = 0, mouseY = 0, smX = 0, smY = 0;
+  const sections = [...document.querySelectorAll('section[data-scene]')];
+
+  function pickScene(){
+    let idx = 0;
+    sections.forEach(s=>{ if(s.getBoundingClientRect().top <= window.innerHeight*0.5) idx = +s.dataset.scene; });
+    if(idx !== targetScene){
+      from = new Float32Array(pos); to = formations[idx]; targetScene = idx; blend = 0;
+    }
+  }
+  window.addEventListener('scroll', pickScene, {passive:true});
+  window.addEventListener('pointermove', e=>{
+    mouseX = (e.clientX/window.innerWidth - .5)*2;
+    mouseY = (e.clientY/window.innerHeight - .5)*2;
+  }, {passive:true});
+
+  function resize(){
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize); resize(); pickScene();
+
+  let running = true, last = performance.now(), t = 0;
+  document.addEventListener('visibilitychange', ()=>{ running = !document.hidden; last = performance.now(); if(running) requestAnimationFrame(frame); });
+
+  function frame(now){
+    if(!running) return;
+    const dt = Math.min((now-last)/1000, 0.05); last = now;
+    if(!reduced) t += dt;
+    blend = Math.min(1, blend + dt/1.6);
+    const e = blend<.5 ? 2*blend*blend : 1-Math.pow(-2*blend+2,2)/2; /* easeInOut */
+    for(let i=0;i<pos.length;i++) pos[i] = from[i] + (to[i]-from[i])*e;
+    geo.attributes.position.needsUpdate = true;
+
+    points.rotation.y = t*0.05;
+    points.rotation.x = Math.sin(t*0.11)*0.08;
+    core.rotation.y = -t*0.09; core.rotation.x = t*0.05;
+    const coreScale = targetScene===0 ? 1 : 0.55;
+    core.scale.setScalar(core.scale.x + (coreScale-core.scale.x)*dt*2);
+    ringsGroup.rotation.y = t*0.07; ringsGroup.rotation.z = Math.sin(t*0.09)*0.12;
+
+    smX += (mouseX-smX)*dt*2.2; smY += (mouseY-smY)*dt*2.2;
+    const wp = camPath[targetScene];
+    const k = 1 - Math.pow(0.0015, dt); /* smooth follow */
+    camera.position.x += ((wp[0] + smX*0.9) - camera.position.x)*k;
+    camera.position.y += ((wp[1] - smY*0.6) - camera.position.y)*k;
+    camera.position.z += (wp[2] - camera.position.z)*k;
+    camera.lookAt(0, wp[3], 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  camera.position.set(...camPath[0].slice(0,3));
+  if(reduced){ /* static single frame per scroll change */
+    const draw=()=>{ pickScene();
+      for(let i=0;i<pos.length;i++) pos[i]=to[i];
+      geo.attributes.position.needsUpdate=true;
+      camera.position.set(...camPath[targetScene].slice(0,3)); camera.lookAt(0,0,0);
+      renderer.render(scene,camera); };
+    window.addEventListener('scroll', draw, {passive:true}); draw();
+  } else {
+    requestAnimationFrame(frame);
+  }
+} catch(err) {
+  /* No WebGL / CDN blocked: gradient background + glass cards remain fully readable. */
+  console.warn('3D background unavailable:', err);
+}
+</script>
 </body>
 </html>
