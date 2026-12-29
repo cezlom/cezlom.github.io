@@ -733,5 +733,78 @@ try {
   document.body.appendChild(sdk);
 })();
 </script>
+<!-- FAQ sem login: respostas prontas (fallback ao chat AI Connect/TensorPass) -->
+<style>
+#faqnl-btn{position:fixed;left:16px;bottom:16px;z-index:9998;background:#f97316;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 15px inherit;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#faqnl-btn:hover{background:#ea580c}
+#faqnl-panel{position:fixed;left:16px;bottom:72px;z-index:9998;width:min(370px,calc(100vw - 32px));max-height:72vh;overflow:auto;background:#0f172a;color:#e8eef7;border:1px solid rgba(249,115,22,.45);border-radius:16px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,.55);font:400 15px/1.55 inherit}
+#faqnl-panel[hidden]{display:none}
+#faqnl-panel h2{margin:0 32px 6px 0;font-size:18px;color:#fff}
+#faqnl-note{margin:0 0 12px;color:#a8b6c8;font-size:13px}
+#faqnl-close{position:absolute;top:10px;right:12px;background:none;border:0;color:#a8b6c8;font-size:20px;cursor:pointer;line-height:1}
+#faqnl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.faqnl-chip{background:#16213e;color:#e8eef7;border:1px solid rgba(249,115,22,.6);border-radius:999px;padding:7px 12px;font:600 13px inherit;cursor:pointer}
+.faqnl-chip:hover,.faqnl-chip[aria-pressed="true"]{background:#f97316;color:#fff}
+#faqnl-answer{background:#16213e;border-left:3px solid #f97316;border-radius:8px;padding:12px;margin:0;white-space:pre-line}
+</style>
+<button id="faqnl-btn" type="button" aria-expanded="false" aria-controls="faqnl-panel"></button>
+<section id="faqnl-panel" hidden aria-labelledby="faqnl-title">
+<button id="faqnl-close" type="button" aria-label="Fechar">×</button>
+<h2 id="faqnl-title"></h2>
+<p id="faqnl-note"></p>
+<div id="faqnl-chips"></div>
+<p id="faqnl-answer" aria-live="polite"></p>
+</section>
+<script>
+(function () {
+  var T = {
+    en: { btn: "FAQ · no login", title: "Quick answers about Cezar", note: "Ready-made answers — no login or TensorPass account needed. For a free-form chat, use AI Connect.", qa: [
+      ["Who is Cezar?", "Cezar de Oliveira Machado is an AI & Automation Engineer based in São Paulo, Brazil, working remote-first. He builds production AI systems and industrial automation, from edge to cloud."],
+      ["Experience", "10+ years across industrial automation and AI: Technical Instructor III at SENAI-SP (2024–present), industrial automation at Teknovation (2016–2024) and Etipack (2014–2016), applied R&D at IPT (2018–2021), and founder of Olimach (2025)."],
+      ["Projects", "Highlights: P2P (Petrobras/IPT) leak detection in gas pipelines — 98.40% accuracy and 99.11% F1 on 8,015 samples; Lux OS (IPT + Lenovo), a Qt interface for smart lighting on Linux; Olimach autonomous AI agents; and PLC/HMI industrial automation with Siemens."],
+      ["Education", "M.Sc. in Applied Computing (AI) at IPT (2024–2026); B.Sc. in Control & Automation Engineering at USF (2010–2015); technical degree in Electronics at SENAI (2007–2009)."],
+      ["Skills & languages", "AI/ML (TensorFlow, PyTorch, LLMs, computer vision), Python, C++, PLC/HMI (Siemens), embedded systems and cloud (GCP, AWS, Docker). Languages: Portuguese (native), English (advanced) and Spanish (advanced)."],
+      ["Contact", "Email: cezaromachado@gmail.com\nLinkedIn: linkedin.com/in/cezaromachado\nGitHub: github.com/cezlom\nOpen to AI & automation roles, consulting and collaborations."]
+    ]},
+    pt: { btn: "FAQ · sem login", title: "Respostas rápidas sobre o Cezar", note: "Respostas prontas — sem login e sem conta TensorPass. Para conversa livre, use o chat AI Connect.", qa: [
+      ["Quem é o Cezar?", "Cezar de Oliveira Machado é Engenheiro de IA e Automação, em São Paulo (Brasil), com trabalho remote-first. Ele constrói sistemas de IA em produção e automação industrial, do edge à nuvem."],
+      ["Experiência", "Mais de 10 anos entre automação industrial e IA: Instrutor Técnico III no SENAI-SP (2024–atual), automação industrial na Teknovation (2016–2024) e na Etipack (2014–2016), P&D aplicada no IPT (2018–2021) e fundador da Olimach (2025)."],
+      ["Projetos", "Destaques: P2P (Petrobras/IPT), detecção de vazamentos em gasodutos — 98,40% de acurácia e F1 de 99,11% em 8.015 amostras; Lux OS (IPT + Lenovo), interface Qt para iluminação inteligente em Linux; agentes autônomos de IA da Olimach; e automação industrial com CLP/IHM Siemens."],
+      ["Formação", "Mestrado em Computação Aplicada (IA) no IPT (2024–2026); graduação em Engenharia de Controle e Automação na USF (2010–2015); técnico em Eletrônica no SENAI (2007–2009)."],
+      ["Habilidades e idiomas", "IA/ML (TensorFlow, PyTorch, LLMs, visão computacional), Python, C++, CLP/IHM (Siemens), sistemas embarcados e nuvem (GCP, AWS, Docker). Idiomas: português (nativo), inglês (avançado) e espanhol (avançado)."],
+      ["Contato", "E-mail: cezaromachado@gmail.com\nLinkedIn: linkedin.com/in/cezaromachado\nGitHub: github.com/cezlom\nAberto a vagas de IA e automação, consultoria e colaborações."]
+    ]},
+    es: { btn: "FAQ · sin login", title: "Respuestas rápidas sobre Cezar", note: "Respuestas listas — sin login ni cuenta TensorPass. Para conversar libremente, usa el chat AI Connect.", qa: [
+      ["¿Quién es Cezar?", "Cezar de Oliveira Machado es Ingeniero de IA y Automatización, en São Paulo (Brasil), con trabajo remote-first. Construye sistemas de IA en producción y automatización industrial, del edge a la nube."],
+      ["Experiencia", "Más de 10 años entre automatización industrial e IA: Instructor Técnico III en SENAI-SP (2024–actualidad), automatización industrial en Teknovation (2016–2024) y Etipack (2014–2016), I+D aplicada en el IPT (2018–2021) y fundador de Olimach (2025)."],
+      ["Proyectos", "Destacados: P2P (Petrobras/IPT), detección de fugas en gasoductos — 98,40 % de precisión y F1 de 99,11 % en 8.015 muestras; Lux OS (IPT + Lenovo), interfaz Qt para iluminación inteligente en Linux; agentes autónomos de IA de Olimach; y automatización industrial con PLC/HMI Siemens."],
+      ["Formación", "Maestría en Computación Aplicada (IA) en el IPT (2024–2026); grado en Ingeniería de Control y Automatización en la USF (2010–2015); técnico en Electrónica en SENAI (2007–2009)."],
+      ["Habilidades e idiomas", "IA/ML (TensorFlow, PyTorch, LLMs, visión por computadora), Python, C++, PLC/HMI (Siemens), sistemas embebidos y nube (GCP, AWS, Docker). Idiomas: portugués (nativo), inglés (avanzado) y español (avanzado)."],
+      ["Contacto", "Correo: cezaromachado@gmail.com\nLinkedIn: linkedin.com/in/cezaromachado\nGitHub: github.com/cezlom\nAbierto a puestos de IA y automatización, consultoría y colaboraciones."]
+    ]}
+  };
+  var btn = document.getElementById("faqnl-btn"), panel = document.getElementById("faqnl-panel"),
+      chips = document.getElementById("faqnl-chips"), answer = document.getElementById("faqnl-answer"), sel = 0;
+  function render() {
+    var t = T[(document.documentElement.lang || "en").slice(0, 2)] || T.en;
+    btn.textContent = t.btn;
+    document.getElementById("faqnl-title").textContent = t.title;
+    document.getElementById("faqnl-note").textContent = t.note;
+    chips.innerHTML = "";
+    t.qa.forEach(function (pair, i) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "faqnl-chip"; c.textContent = pair[0];
+      c.setAttribute("aria-pressed", i === sel ? "true" : "false");
+      c.onclick = function () { sel = i; render(); };
+      chips.appendChild(c);
+    });
+    answer.textContent = t.qa[sel][1];
+  }
+  btn.onclick = function () { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", String(!panel.hidden)); };
+  document.getElementById("faqnl-close").onclick = function () { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  render();
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
 </body>
 </html>
