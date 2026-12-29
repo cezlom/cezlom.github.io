@@ -662,5 +662,76 @@ try {
   console.warn('3D background unavailable:', err);
 }
 </script>
+<!-- AI Connect chat: mesmo SDK e site key da demo cezlom/aiconnect-demo-ptbr,
+     em variante popup (discreta) e acompanhando o idioma da página. -->
+<script>
+(function () {
+  var TEXTOS = {
+    en: {
+      locale: 'en',
+      heading: 'Ask about Cezar',
+      intro: 'Ask about Cezar experience, projects and how to get in touch.',
+      placeholder: 'Ask about experience, projects or contact',
+      suggestions: ['What is Cezar experience?', 'What projects has he built?', 'How can I get in touch?'],
+      safeAnswer: 'I can only answer about Cezar and his work. Please ask about his experience, projects or contact.',
+      system: 'You assist visitors to the portfolio of Cezar de Oliveira Machado, a specialist engineer in AI and control and automation, and an Instructor III at SENAI since February 2025. Reply in English, in at most three sentences, only about Cezar, his experience in applied AI, industrial automation and robotics, his projects and contact. Never invent a degree, institution, award, client, role or number of years. If you do not know, say so and point to the contact section of this page. Do not promise availability, start dates or deadlines.'
+    },
+    pt: {
+      locale: 'pt-BR',
+      heading: 'Pergunte sobre o Cezar',
+      intro: 'Pergunte sobre a experiência, os projetos e o contato do Cezar.',
+      placeholder: 'Pergunte sobre experiência, projetos ou contato',
+      suggestions: ['Qual é a experiência do Cezar?', 'Quais projetos ele já fez?', 'Como posso entrar em contato?'],
+      safeAnswer: 'Posso responder apenas sobre o Cezar e o trabalho dele. Pergunte sobre experiência, projetos ou contato.',
+      system: 'Você atende visitantes do portfólio de Cezar de Oliveira Machado, engenheiro especialista em IA e controle e automação, instrutor III no SENAI desde fevereiro de 2025. Responda em português do Brasil, em até três frases, apenas sobre o Cezar, sua experiência em IA aplicada, automação industrial e robótica, seus projetos e contato. Nunca invente título, instituição, prêmio, cliente, cargo ou total de anos. Se não souber, diga que não sabe e indique a seção de contato desta página. Não prometa disponibilidade, início ou prazos.'
+    },
+    es: {
+      locale: 'es',
+      heading: 'Pregunta sobre Cezar',
+      intro: 'Pregunta sobre la experiencia, los proyectos y el contacto de Cezar.',
+      placeholder: 'Pregunta sobre experiencia, proyectos o contacto',
+      suggestions: ['¿Cuál es la experiencia de Cezar?', '¿Qué proyectos ha hecho?', '¿Cómo puedo contactarlo?'],
+      safeAnswer: 'Solo puedo responder sobre Cezar y su trabajo. Pregunta sobre su experiencia, proyectos o contacto.',
+      system: 'Atiendes a visitantes del portafolio de Cezar de Oliveira Machado, ingeniero especialista en IA y control y automatización, instructor III en SENAI desde febrero de 2025. Responde en español, en hasta tres frases, solo sobre Cezar, su experiencia en IA aplicada, automatización industrial y robótica, sus proyectos y contacto. Nunca inventes título, institución, premio, cliente, cargo ni total de años. Si no sabes, dilo e indica la sección de contacto de esta página. No prometas disponibilidad, inicio ni plazos.'
+    }
+  };
+  var chat = document.createElement('aiconnect-chat');
+  chat.setAttribute('site-key', 'tpk_5eg4caRi4zKc7b3XWQnZto4P');
+  chat.setAttribute('variant', 'popup');
+  chat.setAttribute('credit', '');
+  chat.dataset.aicTheme = 'dark';
+  chat.style.setProperty('--aic-accent', '#f26522');
+  chat.style.setProperty('--aic-ground', '#0b1626');
+  chat.style.setProperty('--aic-surface', '#101c2e');
+  chat.style.setProperty('--aic-ink', '#e8eef7');
+  chat.style.setProperty('--aic-muted', '#9db1c9');
+  chat.style.setProperty('--aic-border', '#1f334f');
+  function aplicarIdioma() {
+    var lang = (document.documentElement.lang || 'en').slice(0, 2);
+    var t = TEXTOS[lang] || TEXTOS.en;
+    chat.setAttribute('locale', t.locale);
+    chat.setAttribute('heading', t.heading);
+    chat.setAttribute('intro', t.intro);
+    chat.setAttribute('placeholder', t.placeholder);
+    chat.setAttribute('system', t.system);
+    chat.setAttribute('suggestions', JSON.stringify(t.suggestions));
+    chat.setAttribute('guards', JSON.stringify({
+      safeAnswer: t.safeAnswer,
+      allowedLinkHosts: ['cezlom.github.io', 'github.com', 'olimach.com.br']
+    }));
+  }
+  aplicarIdioma();
+  document.body.appendChild(chat);
+  new MutationObserver(aplicarIdioma).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
+  });
+  var sdk = document.createElement('script');
+  sdk.src = 'https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.29/dist/aiconnect-elements.js';
+  sdk.integrity = 'sha384-PE+HSVf4if1fJBzrOzc6QFjEZ6itjV1WIcr23w7mshsc+3CZ55JDuIY3YDODtBjC';
+  sdk.crossOrigin = 'anonymous';
+  document.body.appendChild(sdk);
+})();
+</script>
 </body>
 </html>
