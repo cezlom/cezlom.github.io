@@ -700,12 +700,12 @@ try {
   chat.setAttribute('variant', 'popup');
   chat.setAttribute('credit', '');
   chat.dataset.aicTheme = 'dark';
-  chat.style.setProperty('--aic-accent', '#f26522');
-  chat.style.setProperty('--aic-ground', '#0b1626');
-  chat.style.setProperty('--aic-surface', '#101c2e');
+  chat.style.setProperty('--aic-accent', '#f97316');
+  chat.style.setProperty('--aic-ground', '#0f172a');
+  chat.style.setProperty('--aic-surface', '#16213e');
   chat.style.setProperty('--aic-ink', '#e8eef7');
-  chat.style.setProperty('--aic-muted', '#9db1c9');
-  chat.style.setProperty('--aic-border', '#1f334f');
+  chat.style.setProperty('--aic-muted', '#a8b6c8');
+  chat.style.setProperty('--aic-border', 'rgba(125,211,252,.18)');
   function aplicarIdioma() {
     var lang = (document.documentElement.lang || 'en').slice(0, 2);
     var t = TEXTOS[lang] || TEXTOS.en;
@@ -728,7 +728,7 @@ try {
   });
   var sdk = document.createElement('script');
   sdk.src = 'https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.29/dist/aiconnect-elements.js';
-  sdk.integrity = 'sha384-PE+HSVf4if1fJBzrOzc6QFjEZ6itjV1WIcr23w7mshsc+3CZ55JDuIY3YDODtBjC';
+  sdk.integrity = 'sha384-PE+HSVf4if1fJBzr0zc6QFjEZ6itjV1WIcr23w7mshsc+3CZ55JDuIY3YDODtBjC';
   sdk.crossOrigin = 'anonymous';
   document.body.appendChild(sdk);
 })();
